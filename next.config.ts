@@ -47,6 +47,9 @@ const nextConfig: NextConfig = {
   experimental: {
     // Inline the (small) stylesheet so first paint doesn't wait for a CSS request.
     inlineCss: true,
+    // A restored build cache shipped a stale globals.css (old styles after a CSS change, seen
+    // locally and on Vercel), so production builds always compile from scratch.
+    turbopackFileSystemCacheForBuild: false,
   },
   poweredByHeader: false,
   images: {
