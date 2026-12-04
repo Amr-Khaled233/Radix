@@ -1,8 +1,9 @@
 /**
  * Brand-identity case studies by Mahmoud Sayed Hwary (RADIX team), taken from
- * his portfolio with his consent (mahmoudhwaryportfolio.com). Only client work:
- * concept redesigns of other companies, the graduation project and the
- * competition entry are deliberately left out.
+ * his portfolio with his consent (mahmoudhwaryportfolio.com), in the same
+ * folders as on his portfolio: Visual Identity, Rebranding, Logofolio, Company
+ * Profiles and Awards. Rebranding projects for companies that were not clients
+ * are named as concepts or proposals in their title and summary.
  *
  * Text is as written on the portfolio (no added results or links). Arabic is a
  * first draft, flagged "Needs review". Images were prepared from his original files.
@@ -69,18 +70,23 @@ export const PORTFOLIO: CaseStudy[] = [
       both("Dad cap", "قبعة"),
     ],
     services: ["Visual identity", "Packaging", "Brand applications", "Art direction"],
-    ...shots("GENZ", "GENZ", ["canvas tote", "الحقيبة القماشية"], [
-      ["the Arabic wordmark", "الشعار النصي بالعربية"],
-      ["the Latin wordmark, Crafted by People", "الشعار النصي باللاتينية، Crafted by People"],
-      ["FW'25 campaign hoodie", "هودي حملة خريف وشتاء 2025"],
-      ["lookbook", "كتالوج الإطلالات"],
-      ["hang tags", "بطاقات التعليق"],
-      ["e-commerce website", "المتجر الإلكتروني"],
-      ["signature tee", "التيشيرت المميز"],
-      ["knit socks", "الجوارب المحبوكة"],
-      ["mailer box", "صندوق الشحن"],
-      ["dad cap", "القبعة"],
-    ]),
+    ...shots(
+      "GENZ",
+      "GENZ",
+      ["canvas tote", "الحقيبة القماشية"],
+      [
+        ["the Arabic wordmark", "الشعار النصي بالعربية"],
+        ["the Latin wordmark, Crafted by People", "الشعار النصي باللاتينية، Crafted by People"],
+        ["FW'25 campaign hoodie", "هودي حملة خريف وشتاء 2025"],
+        ["lookbook", "كتالوج الإطلالات"],
+        ["hang tags", "بطاقات التعليق"],
+        ["e-commerce website", "المتجر الإلكتروني"],
+        ["signature tee", "التيشيرت المميز"],
+        ["knit socks", "الجوارب المحبوكة"],
+        ["mailer box", "صندوق الشحن"],
+        ["dad cap", "القبعة"],
+      ],
+    ),
   },
   {
     key: "reve",
@@ -108,20 +114,25 @@ export const PORTFOLIO: CaseStudy[] = [
       both("Woven label and textile swatch", "ملصق منسوج وعينة قماش"),
     ],
     services: ["Brand identity systems", "Visual identity", "Packaging", "Brand applications"],
-    ...shots("21Rêve", "21Rêve", ["storefront signage", "لافتة الواجهة"], [
-      ["the wordmark, Luxurize Your Home", "الشعار النصي، Luxurize Your Home"],
-      ["the 21 mark in reverse", "علامة 21 على خلفية داكنة"],
-      ["dimensional wall logo", "الشعار الجداري المجسّم"],
-      ["hanging banner", "اللافتة المعلّقة"],
-      ["business cards", "بطاقات العمل"],
-      ["line-motif poster", "ملصق الزخرفة الخطية"],
-      ["letterhead", "الورق الرسمي"],
-      ["stationery suite", "مجموعة القرطاسية"],
-      ["stamps", "الطوابع"],
-      ["woven label", "الملصق المنسوج"],
-      ["textile swatch", "عينة القماش"],
-      ["typeface and palette", "الخط ولوحة الألوان"],
-    ]),
+    ...shots(
+      "21Rêve",
+      "21Rêve",
+      ["storefront signage", "لافتة الواجهة"],
+      [
+        ["the wordmark, Luxurize Your Home", "الشعار النصي، Luxurize Your Home"],
+        ["the 21 mark in reverse", "علامة 21 على خلفية داكنة"],
+        ["dimensional wall logo", "الشعار الجداري المجسّم"],
+        ["hanging banner", "اللافتة المعلّقة"],
+        ["business cards", "بطاقات العمل"],
+        ["line-motif poster", "ملصق الزخرفة الخطية"],
+        ["letterhead", "الورق الرسمي"],
+        ["stationery suite", "مجموعة القرطاسية"],
+        ["stamps", "الطوابع"],
+        ["woven label", "الملصق المنسوج"],
+        ["textile swatch", "عينة القماش"],
+        ["typeface and palette", "الخط ولوحة الألوان"],
+      ],
+    ),
   },
   {
     key: "bakebake",
@@ -146,15 +157,20 @@ export const PORTFOLIO: CaseStudy[] = [
       both("Storefront signage", "لافتة الواجهة"),
     ],
     services: ["Visual identity", "Packaging", "Brand applications"],
-    ...shots("Bake Bake", "Bake Bake", ["primary logo", "الشعار الأساسي"], [
-      ["the mark in reverse", "الشعار على خلفية داكنة"],
-      ["wrapping pattern", "نقشة التغليف"],
-      ["box pattern wrap", "نقشة تغليف العلب"],
-      ["the mark on the wrapping and box patterns", "الشعار على نقشتي التغليف والعلب"],
-      ["apron", "مريلة العمل"],
-      ["storefront signage", "لافتة الواجهة"],
-      ["typeface and palette", "الخط ولوحة الألوان"],
-    ]),
+    ...shots(
+      "Bake Bake",
+      "Bake Bake",
+      ["primary logo", "الشعار الأساسي"],
+      [
+        ["the mark in reverse", "الشعار على خلفية داكنة"],
+        ["wrapping pattern", "نقشة التغليف"],
+        ["box pattern wrap", "نقشة تغليف العلب"],
+        ["the mark on the wrapping and box patterns", "الشعار على نقشتي التغليف والعلب"],
+        ["apron", "مريلة العمل"],
+        ["storefront signage", "لافتة الواجهة"],
+        ["typeface and palette", "الخط ولوحة الألوان"],
+      ],
+    ),
   },
   {
     key: "levelup",
@@ -180,13 +196,18 @@ export const PORTFOLIO: CaseStudy[] = [
       both("Stationery", "القرطاسية"),
     ],
     services: ["Visual identity", "Brand identity systems", "Brand applications"],
-    ...shots("Level Up", "Level Up", ["out-of-home billboard", "لوحة إعلانية خارجية"], [
-      ["logo lockup, Take Your Fun to the Next Level", "الشعار، Take Your Fun to the Next Level"],
-      ["brand mark and sticker set", "العلامة ومجموعة الملصقات"],
-      ["digital production", "الإنتاج الرقمي"],
+    ...shots(
+      "Level Up",
+      "Level Up",
       ["out-of-home billboard", "لوحة إعلانية خارجية"],
-      ["stationery", "القرطاسية"],
-    ]),
+      [
+        ["logo lockup, Take Your Fun to the Next Level", "الشعار، Take Your Fun to the Next Level"],
+        ["brand mark and sticker set", "العلامة ومجموعة الملصقات"],
+        ["digital production", "الإنتاج الرقمي"],
+        ["out-of-home billboard", "لوحة إعلانية خارجية"],
+        ["stationery", "القرطاسية"],
+      ],
+    ),
   },
   {
     key: "upperegypt",
@@ -212,14 +233,19 @@ export const PORTFOLIO: CaseStudy[] = [
       ),
     ],
     services: ["Visual identity", "Packaging"],
-    ...shots("Upper Egypt For Food Industries", "Upper Egypt For Food Industries", ["logo", "الشعار"], [
-      ["the leaf-and-monogram symbol", "رمز الورقة والحرف الأول"],
-      ["product family", "عائلة المنتجات"],
-      ["Mix with Corn", "خضار مشكّل بالذرة"],
-      ["Okra", "بامية"],
-      ["Peas & Carrots", "بازلاء وجزر"],
-      ["construction grid", "شبكة بناء الرمز"],
-    ]),
+    ...shots(
+      "Upper Egypt For Food Industries",
+      "Upper Egypt For Food Industries",
+      ["logo", "الشعار"],
+      [
+        ["the leaf-and-monogram symbol", "رمز الورقة والحرف الأول"],
+        ["product family", "عائلة المنتجات"],
+        ["Mix with Corn", "خضار مشكّل بالذرة"],
+        ["Okra", "بامية"],
+        ["Peas & Carrots", "بازلاء وجزر"],
+        ["construction grid", "شبكة بناء الرمز"],
+      ],
+    ),
   },
   {
     key: "nas",
@@ -239,14 +265,19 @@ export const PORTFOLIO: CaseStudy[] = [
     ],
     applications: [],
     services: ["Visual identity", "Brand applications"],
-    ...shots("NAS Film Production", "NAS Film Production", ["the symbol", "الرمز"], [
-      ["logo", "الشعار"],
-      ["the play-button symbol, all over the world", "رمز زر التشغيل، إلى العالم كله"],
-      ["on-set slate and motion bumper", "لوح التصوير والفاصل المتحرك"],
-      ["content that travels all over the world", "محتوى يسافر إلى العالم كله"],
-      ["stories that travel", "قصص تسافر"],
-      ["typeface and app", "الخط والتطبيق"],
-    ]),
+    ...shots(
+      "NAS Film Production",
+      "NAS Film Production",
+      ["the symbol", "الرمز"],
+      [
+        ["logo", "الشعار"],
+        ["the play-button symbol, all over the world", "رمز زر التشغيل، إلى العالم كله"],
+        ["on-set slate and motion bumper", "لوح التصوير والفاصل المتحرك"],
+        ["content that travels all over the world", "محتوى يسافر إلى العالم كله"],
+        ["stories that travel", "قصص تسافر"],
+        ["typeface and app", "الخط والتطبيق"],
+      ],
+    ),
   },
   {
     key: "gamestation",
@@ -272,11 +303,16 @@ export const PORTFOLIO: CaseStudy[] = [
       both("Web", "الويب"),
     ],
     services: ["Visual identity", "Brand identity systems", "Art direction"],
-    ...shots("Game Station", "Game Station", ["the 8-bit boot screen", "شاشة التشغيل بأسلوب 8-bit"], [
-      ["the G-S monogram", "شعار G-S"],
-      ["the boot screen and cloud sprites", "شاشة التشغيل والسحب بالبكسل"],
-      ["jet, avocado and two neutrals", "الأسود والأخضر الزيتوني ولونان محايدان"],
-    ]),
+    ...shots(
+      "Game Station",
+      "Game Station",
+      ["the 8-bit boot screen", "شاشة التشغيل بأسلوب 8-bit"],
+      [
+        ["the G-S monogram", "شعار G-S"],
+        ["the boot screen and cloud sprites", "شاشة التشغيل والسحب بالبكسل"],
+        ["jet, avocado and two neutrals", "الأسود والأخضر الزيتوني ولونان محايدان"],
+      ],
+    ),
   },
   {
     key: "fawzi",
@@ -300,14 +336,19 @@ export const PORTFOLIO: CaseStudy[] = [
       both("Environmental signage", "لافتات المكان"),
     ],
     services: ["Visual identity", "Brand applications"],
-    ...shots("Fawzi Ronadi", "فوزي رونادي", ["environmental signage", "لافتات المكان"], [
-      ["logo in signal coral", "الشعار باللون المرجاني"],
-      ["logo in reverse", "الشعار على خلفية داكنة"],
-      ["poster and construction grid", "الملصق وشبكة البناء"],
-      ["digital display", "الشاشة الرقمية"],
+    ...shots(
+      "Fawzi Ronadi",
+      "فوزي رونادي",
       ["environmental signage", "لافتات المكان"],
-      ["primary mark and app", "العلامة الأساسية والتطبيق"],
-    ]),
+      [
+        ["logo in signal coral", "الشعار باللون المرجاني"],
+        ["logo in reverse", "الشعار على خلفية داكنة"],
+        ["poster and construction grid", "الملصق وشبكة البناء"],
+        ["digital display", "الشاشة الرقمية"],
+        ["environmental signage", "لافتات المكان"],
+        ["primary mark and app", "العلامة الأساسية والتطبيق"],
+      ],
+    ),
   },
   {
     key: "paula",
@@ -334,13 +375,387 @@ export const PORTFOLIO: CaseStudy[] = [
       both("Cycle performance report", "تقرير أداء الدورة"),
     ],
     services: ["Visual identity", "Brand identity systems", "Brand applications"],
-    ...shots("Paula", "Paula", ["primary logo, Predict. Optimize. Grow.", "الشعار الأساسي، Predict. Optimize. Grow."], [
+    ...shots(
+      "Paula",
+      "Paula",
+      ["primary logo, Predict. Optimize. Grow.", "الشعار الأساسي، Predict. Optimize. Grow."],
+      [
+        ["logo in reverse", "الشعار على خلفية داكنة"],
+        ["stacked logo", "الشعار الرأسي"],
+        ["colour palette", "لوحة الألوان"],
+        ["prediction dashboard", "لوحة التنبؤ"],
+        ["business card and social post", "بطاقة العمل ومنشور التواصل"],
+        ["live insight, facility signage and letterhead", "تنبيه مباشر ولافتات المنشأة والورق الرسمي"],
+      ],
+    ),
+  },
+
+  // ---------------------------------------------------------------- Visual Identity
+  {
+    key: "eamh",
+    slug: "eamh",
+    archiveFolder: "visual-identity",
+    title: both("EAMH — The Egyptian Association for Mental Health", "الجمعية المصرية للصحة النفسية"),
+    client: both("EAMH", "الجمعية المصرية للصحة النفسية"),
+    year: null,
+    summary: both(
+      "Branding for The Egyptian Association for Mental Health — the mark, posters and an awareness campaign system.",
+      "هوية الجمعية المصرية للصحة النفسية — الشعار والملصقات ونظام لحملة توعية.",
+    ),
+    body: [
+      both(
+        "A bilingual identity for a non-profit, carried from the primary lockup to a PTSD awareness campaign and the association's everyday stationery.",
+        "هوية ثنائية اللغة لجمعية غير ربحية، تمتد من الشعار الأساسي إلى حملة توعية باضطراب ما بعد الصدمة وإلى المطبوعات اليومية للجمعية.",
+      ),
+    ],
+    applications: [
+      both("Primary lockup", "الشعار الأساسي"),
+      both("Awareness campaign posters", "ملصقات حملة التوعية"),
+      both("Stationery and envelopes", "الأدوات المكتبية والأظرف"),
+      both("Staff ID and lanyard", "بطاقة الموظفين والحبل"),
+      both("Shopping bag and folder", "الحقيبة والملف"),
+      both("Wristband and brochure", "السوار والمطوية"),
+    ],
+    services: ["Visual identity", "Brand applications", "Brand communication systems"],
+    ...shots(
+      "EAMH",
+      "الجمعية المصرية للصحة النفسية",
+      ["stationery", "الأدوات المكتبية"],
+      [
+        ["primary lockup", "الشعار الأساسي"],
+        ["symbol", "الرمز"],
+        ["awareness campaign poster", "ملصق حملة التوعية"],
+        ["awareness campaign poster", "ملصق حملة التوعية"],
+        ["awareness campaign poster", "ملصق حملة التوعية"],
+        ["awareness campaign poster", "ملصق حملة التوعية"],
+        ["letterhead and envelopes", "الورق الرسمي والأظرف"],
+        ["business cards", "بطاقات العمل"],
+        ["staff ID and lanyard", "بطاقة الموظفين والحبل"],
+        ["shopping bag", "الحقيبة"],
+        ["folder", "الملف"],
+        ["wristband", "السوار"],
+        ["brochure", "المطوية"],
+      ],
+    ),
+  },
+  // ---------------------------------------------------------------- Rebranding
+  {
+    key: "meeza",
+    slug: "meeza",
+    archiveFolder: "rebranding",
+    title: both("MEEZA — Rebrand Proposal", "ميزة — مقترح لإعادة الهوية"),
+    client: both("MEEZA", "ميزة"),
+    year: null,
+    summary: both(
+      "A rebrand proposal for MEEZA, the Egyptian payment-card and digital-payment brand — cards, posters, stationery and point-of-sale.",
+      "مقترح لإعادة هوية ميزة، علامة بطاقات الدفع والمدفوعات الرقمية المصرية — البطاقات والملصقات والأدوات المكتبية ونقاط البيع.",
+    ),
+    body: [
+      both(
+        "The identity pairs a deep purple and a vivid orange with a custom Arabic wordmark, extending across card products, stationery, retail communication and a campaign built on a single idea — انسي الكاش, “forget the cash.”",
+        "تجمع الهوية بين البنفسجي العميق والبرتقالي الحيّ مع شعار نصي عربي مخصّص، وتمتد إلى منتجات البطاقات والأدوات المكتبية والتواصل في المتاجر وحملة مبنية على فكرة واحدة: «انسي الكاش».",
+      ),
+    ],
+    applications: [
+      both("Arabic wordmark", "الشعار النصي العربي"),
+      both("Payment cards", "بطاقات الدفع"),
+      both("“Forget the cash” campaign", "حملة «انسي الكاش»"),
+      both("Point-of-sale", "نقاط البيع"),
+      both("Stationery", "الأدوات المكتبية"),
+    ],
+    services: ["Brand identity systems", "Visual identity", "Art direction", "Brand applications"],
+    ...shots(
+      "MEEZA",
+      "ميزة",
+      ["stationery", "الأدوات المكتبية"],
+      [
+        ["Arabic wordmark", "الشعار النصي العربي"],
+        ["payment cards", "بطاقات الدفع"],
+        ["campaign poster, cards", "ملصق الحملة، البطاقات"],
+        ["campaign poster, mobile", "ملصق الحملة، الهاتف"],
+        ["campaign poster, point-of-sale", "ملصق الحملة، نقطة البيع"],
+        ["campaign poster, wallet", "ملصق الحملة، المحفظة"],
+        ["stationery", "الأدوات المكتبية"],
+      ],
+    ),
+  },
+  {
+    key: "netflix",
+    slug: "netflix-rebranding-concept",
+    archiveFolder: "rebranding",
+    title: both("Netflix — Rebranding Concept", "نتفليكس — تصوّر لإعادة الهوية"),
+    client: both("Netflix (concept)", "نتفليكس (تصوّر)"),
+    year: null,
+    summary: both(
+      "A rebranding concept for Netflix — symbol, palette and interface applications.",
+      "تصوّر لإعادة هوية نتفليكس — الرمز والألوان وتطبيقات الواجهة.",
+    ),
+    body: [
+      both(
+        "The N represents connection and a never-ending stream of stories — simple, iconic and built to scale across every screen. With the arc of a vintage CinemaScope and the signature red, the wordmark stays unmistakable.",
+        "يمثّل حرف N التواصل وتدفّقًا لا ينتهي من القصص — بسيط وأيقوني ومصمّم ليعمل على كل شاشة. ومع قوس شاشة السينما سكوب القديمة واللون الأحمر المميّز، يبقى الشعار النصي واضحًا لا يُخطئه أحد.",
+      ),
+      both("A self-initiated concept; not commissioned by Netflix.", "تصوّر ذاتي؛ لم تطلبه نتفليكس."),
+    ],
+    applications: [
+      both("Wordmark", "الشعار النصي"),
+      both("Striped N symbol", "رمز N المخطّط"),
+      both("Colour palette", "لوحة الألوان"),
+      both("Interface applications", "تطبيقات الواجهة"),
+    ],
+    services: ["Visual identity", "Brand applications"],
+    ...shots(
+      "Netflix concept",
+      "تصوّر نتفليكس",
+      ["the striped N symbol", "رمز N المخطّط"],
+      [
+        ["wordmark", "الشعار النصي"],
+        ["the striped N symbol", "رمز N المخطّط"],
+      ],
+    ),
+  },
+  {
+    key: "cairo",
+    slug: "cairo-governorate-city-brand",
+    archiveFolder: "rebranding",
+    title: both("Cairo Governorate — City Brand Concept", "محافظة القاهرة — تصوّر لهوية المدينة"),
+    client: both("Cairo Governorate (concept)", "محافظة القاهرة (تصوّر)"),
+    year: 2022,
+    summary: both(
+      "A city-brand concept for Cairo Governorate — a contemporary system drawn from the city's name in square Kufic and the crown silhouette of Cairo Tower.",
+      "تصوّر لهوية محافظة القاهرة — نظام معاصر مستوحى من اسم المدينة بالخط الكوفي المربّع ومن تاج برج القاهرة.",
+    ),
+    body: [
+      both(
+        "Marina Blue and Jonquil Yellow carry the brand across wayfinding, transit, civic print and digital — a confident, governmental voice with a craft, hand-set feel.",
+        "يحمل الأزرق البحري والأصفر النرجسي الهوية عبر اللافتات الإرشادية والمواصلات والمطبوعات الحكومية والقنوات الرقمية — صوت حكومي واثق بإحساس يدوي متقن.",
+      ),
+    ],
+    applications: [
+      both("Primary lockup", "الشعار الأساسي"),
+      both("Crown emblem", "شعار التاج"),
+      both("Identity folder and stationery", "ملف الهوية والأدوات المكتبية"),
+      both("Feather flags", "الأعلام"),
+      both("Staff lanyards and ID", "أحبال وبطاقات الموظفين"),
+      both("Merch bag", "حقيبة الهدايا"),
+      both("Catalogue", "الكتالوج"),
+    ],
+    services: ["Brand identity systems", "Visual identity", "Brand applications"],
+    ...shots(
+      "Cairo Governorate concept",
+      "تصوّر محافظة القاهرة",
+      ["crown emblem on the Kufic pattern", "شعار التاج على النقش الكوفي"],
+      [
+        ["primary lockup", "الشعار الأساسي"],
+        ["crown emblem", "شعار التاج"],
+        ["identity folder and stationery", "ملف الهوية والأدوات المكتبية"],
+        ["feather flags", "الأعلام"],
+        ["staff lanyards and ID", "أحبال وبطاقات الموظفين"],
+        ["merch bag", "حقيبة الهدايا"],
+        ["catalogue cover", "غلاف الكتالوج"],
+        ["catalogue spread, tourist attractions", "صفحة من الكتالوج، المعالم السياحية"],
+        ["Cairo Tower and the skyline", "برج القاهرة وأفق المدينة"],
+      ],
+    ),
+  },
+  {
+    key: "vezeeta",
+    slug: "vezeeta-rebranding-concept",
+    archiveFolder: "rebranding",
+    title: both("Vezeeta — Rebranding Concept", "فيزيتا — تصوّر لإعادة الهوية"),
+    client: both("Vezeeta (concept)", "فيزيتا (تصوّر)"),
+    year: null,
+    summary: both(
+      "A rebrand concept for Vezeeta, Egypt's healthcare booking platform — a digital-first identity built around clarity, trust and speed.",
+      "تصوّر لإعادة هوية فيزيتا، منصة حجز الخدمات الطبية في مصر — هوية رقمية أولًا قائمة على الوضوح والثقة والسرعة.",
+    ),
+    body: [
+      both(
+        "Built to connect patients with the right doctor in seconds, in Arabic and English.",
+        "مصمّمة لتوصل المريض بالطبيب المناسب في ثوانٍ، بالعربية والإنجليزية.",
+      ),
+      both("A self-initiated concept; not commissioned by Vezeeta.", "تصوّر ذاتي؛ لم تطلبه فيزيتا."),
+    ],
+    applications: [
+      both("Latin wordmark", "الشعار النصي باللاتينية"),
+      both("Arabic wordmark", "الشعار النصي بالعربية"),
+      both("Reverse logo", "الشعار على خلفية داكنة"),
+      both("Clinic card", "بطاقة العيادة"),
+    ],
+    services: ["Visual identity", "Brand applications"],
+    ...shots(
+      "Vezeeta concept",
+      "تصوّر فيزيتا",
       ["logo in reverse", "الشعار على خلفية داكنة"],
-      ["stacked logo", "الشعار الرأسي"],
-      ["colour palette", "لوحة الألوان"],
-      ["prediction dashboard", "لوحة التنبؤ"],
-      ["business card and social post", "بطاقة العمل ومنشور التواصل"],
-      ["live insight, facility signage and letterhead", "تنبيه مباشر ولافتات المنشأة والورق الرسمي"],
-    ]),
+      [
+        ["Latin wordmark", "الشعار النصي باللاتينية"],
+        ["Arabic wordmark", "الشعار النصي بالعربية"],
+        ["logo in reverse", "الشعار على خلفية داكنة"],
+        ["clinic card", "بطاقة العيادة"],
+      ],
+    ),
+  },
+  // ---------------------------------------------------------------- Logofolio
+  {
+    key: "logofolio",
+    slug: "logofolio",
+    archiveFolder: "logofolio",
+    title: both("Logofolio — 24 Logos and Marks", "الشعارات — 24 شعارًا وعلامة"),
+    client: both("Logofolio", "الشعارات"),
+    year: null,
+    summary: both(
+      "Logos and marks for agencies, apps, production houses, fitness, tech and more — each with its own idea.",
+      "شعارات وعلامات لوكالات وتطبيقات وشركات إنتاج ولياقة وتقنية وغيرها — لكل منها فكرتها الخاصة.",
+    ),
+    body: [
+      both(
+        "Symbols, logotypes, badges and Arabic lockups, from Probro and Mad Monkey to Sadara, Cortex and Blu.",
+        "رموز وشعارات نصية وشارات وتكوينات عربية، من Probro وMad Monkey إلى Sadara وCortex وBlu.",
+      ),
+    ],
+    applications: [
+      both("Symbols and logotypes", "الرموز والشعارات النصية"),
+      both("Badge logos", "شعارات الشارة"),
+      both("Arabic logotypes and lockups", "الشعارات النصية والتكوينات العربية"),
+    ],
+    services: ["Logo design for new clients"],
+    ...shots(
+      "Logofolio",
+      "الشعارات",
+      ["eight of the 24 marks", "ثمانية من الشعارات الأربعة والعشرين"],
+      [
+        [
+          "Probro, Koldair, Mad Monkey, Sharkfit, Shark Nomads, B-Motion, Flag. and Gost Space",
+          "Probro وKoldair وMad Monkey وSharkfit وShark Nomads وB-Motion وFlag. وGost Space",
+        ],
+        [
+          "Al-Mydan, Arafa, Base, Work Place., Chico-Bon, Bun Bun, Calligraphy and Atlas",
+          "Al-Mydan وArafa وBase وWork Place. وChico-Bon وBun Bun وCalligraphy وAtlas",
+        ],
+        [
+          "Cortex, Eco Solutions, Sadara, Sentient, Only Tech Fans, Al-Belataweh, Sadara (Arabic) and Blu",
+          "Cortex وEco Solutions وSadara وSentient وOnly Tech Fans والبلتاوية وسدارة بالعربية وBlu",
+        ],
+      ],
+    ),
+  },
+  // ---------------------------------------------------------------- Company Profiles
+  {
+    key: "sadara",
+    slug: "sadara-company-profile",
+    archiveFolder: "company-profiles",
+    title: both("Sadara Advanced Technology — Company Profile", "سدارة للتقنيات المتقدمة — الملف التعريفي"),
+    client: both("Sadara Advanced Technology", "سدارة للتقنيات المتقدمة"),
+    year: 2026,
+    summary: both(
+      "A bilingual company profile presenting Sadara Advanced Technology's environmental monitoring, marine intelligence, smart buoy systems and remote-sensing capabilities.",
+      "ملف تعريفي ثنائي اللغة يعرض قدرات سدارة للتقنيات المتقدمة في الرصد البيئي والذكاء البحري وأنظمة العوامات الذكية والاستشعار عن بُعد.",
+    ),
+    body: [
+      both(
+        "Eighteen pages in Arabic and English, designed page by page.",
+        "ثماني عشرة صفحة بالعربية والإنجليزية، مصمّمة صفحة صفحة.",
+      ),
+    ],
+    applications: [
+      both("Critical teams", "الفرق الأساسية"),
+      both("Integrated buoy ecosystem", "منظومة العوامات المتكاملة"),
+      both("Sensor ecosystems", "منظومات المستشعرات"),
+      both("Telemetry and data platform", "منصة القياس عن بُعد والبيانات"),
+      both("Port environmental solutions", "حلول بيئية للموانئ"),
+      both("Remote sensing and SAR", "الاستشعار عن بُعد والرادار"),
+    ],
+    services: ["Brand communication systems", "Brand applications"],
+    ...shots(
+      "Sadara company profile",
+      "الملف التعريفي لسدارة",
+      ["cover", "الغلاف"],
+      [
+        ["critical teams", "الفرق الأساسية"],
+        ["integrated buoy ecosystem", "منظومة العوامات المتكاملة"],
+        ["sensor ecosystems", "منظومات المستشعرات"],
+        ["telemetry and data platform", "منصة القياس عن بُعد والبيانات"],
+        ["port environmental solutions", "حلول بيئية للموانئ"],
+        ["remote sensing and SAR", "الاستشعار عن بُعد والرادار"],
+      ],
+    ),
+  },
+  {
+    key: "eco",
+    slug: "eco-solutions-company-profile",
+    archiveFolder: "company-profiles",
+    title: both("Eco Solutions — Company Profile", "Eco Solutions — الملف التعريفي"),
+    client: both("Eco Solutions", "Eco Solutions"),
+    year: null,
+    summary: both(
+      "A company profile presenting Eco Solutions' integrated ecosystem of technology, design, marketing, digital development and creative services.",
+      "ملف تعريفي يعرض منظومة Eco Solutions المتكاملة من التقنية والتصميم والتسويق والتطوير الرقمي والخدمات الإبداعية.",
+    ),
+    body: [
+      both(
+        "Thirty-two pages for a multidisciplinary studio — AI, marketing, 3D, web and video.",
+        "اثنتان وثلاثون صفحة لاستوديو متعدد التخصصات — الذكاء الاصطناعي والتسويق والتصميم ثلاثي الأبعاد والمواقع والفيديو.",
+      ),
+    ],
+    applications: [
+      both("Brand message", "رسالة العلامة"),
+      both("Mission", "المهمة"),
+      both("Worldwide reach", "الانتشار العالمي"),
+      both("Team", "الفريق"),
+      both("Selected clients", "عملاء مختارون"),
+      both("AI model development", "تطوير نماذج الذكاء الاصطناعي"),
+    ],
+    services: ["Brand communication systems", "Brand applications"],
+    ...shots(
+      "Eco Solutions company profile",
+      "الملف التعريفي لـ Eco Solutions",
+      ["cover", "الغلاف"],
+      [
+        ["brand message", "رسالة العلامة"],
+        ["mission", "المهمة"],
+        ["worldwide reach", "الانتشار العالمي"],
+        ["why Eco Solutions, the team", "لماذا Eco Solutions، الفريق"],
+        ["selected clients", "عملاء مختارون"],
+        ["AI model development", "تطوير نماذج الذكاء الاصطناعي"],
+      ],
+    ),
+  },
+  // ---------------------------------------------------------------- Awards
+  {
+    key: "silent",
+    slug: "the-silent-archive",
+    archiveFolder: "awards",
+    title: both(
+      "The Silent Archive — First Place, Minamata Convention Poster Competition",
+      "الأرشيف الصامت — المركز الأول، مسابقة ملصقات اتفاقية ميناماتا",
+    ),
+    client: both("The Silent Archive", "الأرشيف الصامت"),
+    year: null,
+    summary: both(
+      "First-place poster in the Awareness Poster Design Competition on the Minamata Convention on Mercury, organized by the Ministry of Environment and Climate Change, State of Qatar.",
+      "الملصق الفائز بالمركز الأول في مسابقة تصميم ملصقات التوعية باتفاقية ميناماتا بشأن الزئبق، التي نظّمتها وزارة البيئة والتغير المناخي في دولة قطر.",
+    ),
+    body: [
+      both(
+        "A physiological portrait of mercury — the heavy metal that settles, unseen and irreversible, inside the human body. The body becomes an archive of a pollution it never agreed to keep.",
+        "صورة فسيولوجية للزئبق — المعدن الثقيل الذي يستقر داخل الجسم دون أن يُرى ودون رجعة. يصبح الجسد أرشيفًا لتلوّث لم يوافق قط على الاحتفاظ به.",
+      ),
+    ],
+    applications: [
+      both("Winning poster", "الملصق الفائز"),
+      both("Companion poster, Glint of Death", "الملصق المرافق، بريق الموت"),
+      both("Arabic typography", "الخط العربي"),
+    ],
+    services: ["Art direction"],
+    ...shots(
+      "The Silent Archive",
+      "الأرشيف الصامت",
+      ["winning poster", "الملصق الفائز"],
+      [
+        ["winning poster, full scale", "الملصق الفائز بالحجم الكامل"],
+        ["companion poster, Glint of Death", "الملصق المرافق، بريق الموت"],
+        ["Ministry of Environment and Climate Change, State of Qatar", "وزارة البيئة والتغير المناخي، دولة قطر"],
+      ],
+    ),
   },
 ];

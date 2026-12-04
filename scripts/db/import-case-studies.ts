@@ -200,6 +200,7 @@ async function contentHash(set: CaseStudySet, item: CaseStudy, cover: string, fi
       applications: item.applications,
       services: item.services,
       externalUrl: item.externalUrl ?? null,
+      archiveFolder: item.archiveFolder ?? null,
       coverAlt: set.coverAlt(item),
       files: files.map((file, i) => ({ file, alt: item.alt(i), caption: item.caption?.(i) ?? null })),
     }),
@@ -382,6 +383,7 @@ async function main() {
         coverImageId: coverId,
         year: item.year,
         externalUrl: item.externalUrl ?? null,
+        archiveFolder: item.archiveFolder ?? null,
         arNeedsReview: true,
       };
       const serviceIds = pillarServices.filter((s) => item.services.includes(s.name.en)).map((s) => s.id);

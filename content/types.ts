@@ -16,6 +16,8 @@ export type CaseStudy = {
   applications: L[];
   /** Pillar services, by English name. */
   services: string[];
+  /** Folder inside the pillar on the home archive (lib/site/archive-folders.ts); default: automatic. */
+  archiveFolder?: string;
   /** Live link shown as "Visit the project" (only real, public URLs). */
   externalUrl?: string;
   /** Alt text for the gallery files, in order. */

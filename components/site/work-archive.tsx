@@ -541,6 +541,7 @@ function FolderTile({
   locale: Locale;
   onOpen: () => void;
 }) {
+  const papers = covers.filter((c): c is MediaRef => Boolean(c));
   return (
     <button
       type="button"
@@ -549,16 +550,18 @@ function FolderTile({
     >
       <span className="archive-folder">
         <span aria-hidden className="archive-folder__back" />
-        {covers.map((cover, i) =>
+        {/* Centred fan: --i runs 0, 1, 2 for three covers; 1 alone; 0.5, 1.5 for two. */}
+        {papers.map((cover, i) =>
           cover ? (
-            <span key={cover.id} className="archive-folder__paper" style={{ ["--i" as string]: i }}>
+            <span
+              key={cover.id}
+              className="archive-folder__paper"
+              style={{ ["--i" as string]: i - (papers.length - 1) / 2 + 1 }}
+            >
               <SiteImage image={cover} locale={locale} decorative sizes="140px" />
             </span>
           ) : null,
         )}
-        <span aria-hidden className="archive-folder__front">
-          <Icon name="folder" size={18} />
-        </span>
       </span>
       <span className="text-foreground truncate text-sm font-semibold">{name}</span>
       <span className="type-label text-label -mt-1">{count}</span>

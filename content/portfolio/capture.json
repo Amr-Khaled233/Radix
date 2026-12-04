@@ -38,13 +38,7 @@
     "bakebake-07.webp"
   ],
   "levelup:cover": "levelup-cover.webp",
-  "levelup": [
-    "levelup-01.webp",
-    "levelup-02.webp",
-    "levelup-03.webp",
-    "levelup-04.webp",
-    "levelup-05.webp"
-  ],
+  "levelup": ["levelup-01.webp", "levelup-02.webp", "levelup-03.webp", "levelup-04.webp", "levelup-05.webp"],
   "upperegypt:cover": "upperegypt-cover.webp",
   "upperegypt": [
     "upperegypt-01.webp",
@@ -55,39 +49,69 @@
     "upperegypt-06.webp"
   ],
   "nas:cover": "nas-cover.webp",
-  "nas": [
-    "nas-01.webp",
-    "nas-02.webp",
-    "nas-03.webp",
-    "nas-04.webp",
-    "nas-05.webp",
-    "nas-06.webp"
-  ],
+  "nas": ["nas-01.webp", "nas-02.webp", "nas-03.webp", "nas-04.webp", "nas-05.webp", "nas-06.webp"],
   "gamestation:cover": "gamestation-cover.webp",
-  "gamestation": [
-    "gamestation-01.webp",
-    "gamestation-02.webp",
-    "gamestation-03.webp"
-  ],
+  "gamestation": ["gamestation-01.webp", "gamestation-02.webp", "gamestation-03.webp"],
   "fawzi:cover": "fawzi-cover.webp",
-  "fawzi": [
-    "fawzi-01.webp",
-    "fawzi-02.webp",
-    "fawzi-03.webp",
-    "fawzi-04.webp",
-    "fawzi-05.webp",
-    "fawzi-06.webp"
-  ],
+  "fawzi": ["fawzi-01.webp", "fawzi-02.webp", "fawzi-03.webp", "fawzi-04.webp", "fawzi-05.webp", "fawzi-06.webp"],
   "paula:cover": "paula-cover.webp",
-  "paula": [
-    "paula-01.webp",
-    "paula-02.webp",
-    "paula-03.webp",
-    "paula-04.webp",
-    "paula-05.webp",
-    "paula-06.webp"
+  "paula": ["paula-01.webp", "paula-02.webp", "paula-03.webp", "paula-04.webp", "paula-05.webp", "paula-06.webp"],
+  "portrait": ["mahmoud-hwary.webp"],
+  "eamh:cover": "eamh-cover.webp",
+  "eamh": [
+    "eamh-01.webp",
+    "eamh-02.webp",
+    "eamh-03.webp",
+    "eamh-04.webp",
+    "eamh-05.webp",
+    "eamh-06.webp",
+    "eamh-07.webp",
+    "eamh-08.webp",
+    "eamh-09.webp",
+    "eamh-10.webp",
+    "eamh-11.webp",
+    "eamh-12.webp",
+    "eamh-13.webp"
   ],
-  "portrait": [
-    "mahmoud-hwary.webp"
-  ]
+  "meeza:cover": "meeza-cover.webp",
+  "meeza": [
+    "meeza-01.webp",
+    "meeza-02.webp",
+    "meeza-03.webp",
+    "meeza-04.webp",
+    "meeza-05.webp",
+    "meeza-06.webp",
+    "meeza-07.webp"
+  ],
+  "netflix:cover": "netflix-cover.webp",
+  "netflix": ["netflix-01.webp", "netflix-02.webp"],
+  "cairo:cover": "cairo-cover.webp",
+  "cairo": [
+    "cairo-01.webp",
+    "cairo-02.webp",
+    "cairo-03.webp",
+    "cairo-04.webp",
+    "cairo-05.webp",
+    "cairo-06.webp",
+    "cairo-07.webp",
+    "cairo-08.webp",
+    "cairo-09.webp"
+  ],
+  "vezeeta:cover": "vezeeta-cover.webp",
+  "vezeeta": ["vezeeta-01.webp", "vezeeta-02.webp", "vezeeta-03.webp", "vezeeta-04.webp"],
+  "logofolio:cover": "logofolio-cover.webp",
+  "logofolio": ["logofolio-01.webp", "logofolio-02.webp", "logofolio-03.webp"],
+  "sadara:cover": "sadara-cover.webp",
+  "sadara": [
+    "sadara-01.webp",
+    "sadara-02.webp",
+    "sadara-03.webp",
+    "sadara-04.webp",
+    "sadara-05.webp",
+    "sadara-06.webp"
+  ],
+  "eco:cover": "eco-cover.webp",
+  "eco": ["eco-01.webp", "eco-02.webp", "eco-03.webp", "eco-04.webp", "eco-05.webp", "eco-06.webp"],
+  "silent:cover": "silent-cover.webp",
+  "silent": ["silent-01.webp", "silent-02.webp", "silent-03.webp"]
 }
