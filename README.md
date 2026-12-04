@@ -1,6 +1,6 @@
 # RADIX — website and dashboard
 
-Marketing website and content dashboard for RADIX. Bilingual (English / Arabic with RTL), light and dark themes, multiple admins with roles, and a scroll-driven hero animation controlled from the dashboard.
+Marketing website and content dashboard for RADIX. Bilingual (English / Arabic with RTL), light and dark themes, multiple admins with roles, a scroll-driven logo hero, a folder-style work archive and first-party analytics.
 
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, next-intl, Drizzle ORM + Postgres (Neon), Better Auth, Vercel Blob, Nodemailer (SMTP) + React Email.
 - **Specs:** [`docs/BUILD_SPEC.md`](docs/BUILD_SPEC.md) (functionality), [`docs/brand-guidelines.pdf`](docs/brand-guidelines.pdf) (visual), [`docs/brand-content.md`](docs/brand-content.md) (copy), [`docs/PLAN.md`](docs/PLAN.md) (architecture).
@@ -43,22 +43,18 @@ In development, emails (invites, password resets) are printed to the terminal in
 
 The developer-only `/styleguide` page shows the tokens, type scale and brand components.
 
-## Hero animation: preparing the video
+## Home page
 
-Upload videos from **Dashboard → Pages → Hero animation**. For smooth scrubbing in both directions every frame should be a keyframe:
+- **Hero:** the RADIX logo, taken apart by scrolling into "who we are", then the headline and calls to action (`components/site/brand-hero.tsx`). Its text comes from **Dashboard → Pages → Home**.
+- **Our work:** every published project as a file explorer, one folder per pillar; featured projects first (`components/site/work-archive.tsx`).
 
-```bash
-# Desktop MP4 — every frame a keyframe for perfect scrubbing
-ffmpeg -i input.mov -an -vf "scale=1920:-2,fps=30" -c:v libx264 -pix_fmt yuv420p -preset veryfast -crf 23 -g 1 -movflags +faststart hero-desktop.mp4
+## Analytics
 
-# Desktop WebM (optional, smaller in Chrome/Firefox)
-ffmpeg -i input.mov -an -vf "scale=1920:-2,fps=30" -c:v libvpx-vp9 -b:v 0 -crf 34 -g 1 -row-mt 1 hero-desktop.webm
+**Dashboard → Analytics** shows visitors, visits, page and project views, the most clicked buttons and links, where visitors go next, landing pages, referring sites, devices, languages and contact requests, for 7, 30 or 90 days. Events are recorded by our own `/api/track` endpoint into the `analytics_events` table: no cookies, no raw IP addresses, a visitor id that changes daily, Do Not Track / Global Privacy Control respected, bots and dashboard pages ignored, data older than 13 months pruned.
 
-# Mobile portrait MP4
-ffmpeg -i input-portrait.mov -an -vf "scale=1080:-2,fps=30" -c:v libx264 -pix_fmt yuv420p -preset veryfast -crf 25 -g 1 -movflags +faststart hero-mobile.mp4
-```
+## Images
 
-`-g 1` gives perfect scrubbing but a larger file; `-g 2` to `-g 5` is a lighter compromise. Aim for 6–15 seconds, at most 12 MB on desktop and 6 MB on mobile. If the file is still too heavy, use **Frame sequence** mode: the dashboard turns the uploaded video into WebP frames in your browser. Posters are required for every mode; they are shown first, and they are all that visitors with reduced motion or Save-Data see.
+Images are served as stored (`images.unoptimized` in `next.config.ts`), so Vercel's image-optimization quota can't break them. Imported case-study images are prepared WebP files; photos uploaded from the dashboard are scaled to at most 2400 px and re-encoded as WebP in the browser before upload.
 
 ## Deploying on Vercel
 

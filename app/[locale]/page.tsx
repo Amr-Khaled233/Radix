@@ -1,21 +1,18 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-import { HeroPoster } from "@/components/site/hero/hero-poster";
-import { HeroScroll } from "@/components/site/hero/hero-scroll";
 import {
   ClosingCta,
   PillarsSection,
   PositioningSection,
   ProcessSection,
-  StandardHero,
   TeamPreviewSection,
   WorkArchiveSection,
 } from "@/components/site/home-sections";
-import { HomeIntro, INTRO_BOOT } from "@/components/site/home-intro";
+import { BrandHero } from "@/components/site/brand-hero";
 import { JsonLd } from "@/components/site/json-ld";
 import type { Locale } from "@/lib/i18n/routing";
 import { t } from "@/lib/localized";
-import { getHero, getPublishedProjects, getSetting, getVisibleCategories, getVisibleTeam } from "@/lib/site/data";
+import { getPublishedProjects, getSetting, getVisibleCategories, getVisibleTeam } from "@/lib/site/data";
 import { localeUrl, pageMetadata, siteOrigin } from "@/lib/site/seo";
 
 export async function generateMetadata() {
@@ -33,45 +30,28 @@ export async function generateMetadata() {
 export default async function HomePage() {
   const locale = (await getLocale()) as Locale;
   const tSite = await getTranslations("site");
-  const [home, process, localeSettings, general, hero, categories, projects, team] = await Promise.all([
+  const [home, process, localeSettings, general, categories, projects, team] = await Promise.all([
     getSetting("home"),
     getSetting("process"),
     getSetting("locale"),
     getSetting("general"),
-    getHero(),
     getVisibleCategories(),
     getPublishedProjects(),
     getVisibleTeam(),
   ]);
   const digits = localeSettings.arabicDigits;
   const indexed = categories.map((category, i) => ({ ...category, index: i + 1 }));
-  const config = hero.config;
-  const posters = {
-    desktop: config.assets.posterDesktop ? hero.media[config.assets.posterDesktop] : null,
-    mobile: config.assets.posterMobile ? hero.media[config.assets.posterMobile] : null,
-  };
-  const useScrollHero = config.enabled && Boolean(posters.desktop ?? posters.mobile);
-
   const sections: Record<string, ReactNode> = {
-    hero: useScrollHero ? (
-      <HeroScroll
-        config={config}
-        media={hero.media}
-        frames={hero.frames}
-        locale={locale}
-        afterId="after-hero"
-        labels={{ scroll: tSite("hero.scroll"), skip: tSite("hero.skip") }}
-        poster={
-          <HeroPoster
-            desktop={posters.desktop ?? null}
-            mobile={posters.mobile ?? null}
-            fit={config.fit}
-            focal={config.focal}
-          />
-        }
+    hero: (
+      <BrandHero
+        copy={{
+          label: t(home.hero.label, locale),
+          headline: t(home.hero.headline, locale),
+          body: t(home.hero.body, locale),
+          primaryCta: t(home.hero.primaryCta, locale),
+          secondaryCta: t(home.hero.secondaryCta, locale),
+        }}
       />
-    ) : (
-      <StandardHero copy={home.hero} locale={locale} />
     ),
     pillars: (
       <PillarsSection
@@ -105,23 +85,14 @@ export default async function HomePage() {
   };
 
   const visible = home.sections.filter((section) => section.visible);
-  const heroFirst = visible[0]?.key === "hero";
 
   return (
     <>
-      {/* First visit of the session: the logo intro (decided before paint, see HomeIntro). */}
-      <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT }} />
-      <HomeIntro />
-      {/* The standard hero carries the page h1; the scroll hero's h1 is its first beat, so keep one here for structure. */}
-      {useScrollHero && visible.some((s) => s.key === "hero") ? (
-        <h1 className="sr-only">{`RADIX — ${t(home.hero.headline, locale)}`}</h1>
-      ) : !visible.some((s) => s.key === "hero") ? (
-        <h1 className="sr-only">RADIX</h1>
-      ) : null}
+      {/* The hero carries the page h1; keep one for structure when it is hidden. */}
+      {!visible.some((s) => s.key === "hero") ? <h1 className="sr-only">RADIX</h1> : null}
       <div className="space-y-fib-144">
-        {visible.map((section, i) => (
-          // The section after a leading hero is the "Skip intro" target.
-          <div key={section.key} id={heroFirst && i === 1 ? "after-hero" : undefined} className="scroll-mt-24">
+        {visible.map((section) => (
+          <div key={section.key} className="scroll-mt-24">
             {sections[section.key]}
           </div>
         ))}

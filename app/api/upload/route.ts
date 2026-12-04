@@ -6,7 +6,7 @@ import { getAdminUser } from "@/lib/auth/session";
 import { isAllowedPathname, rulesFor } from "@/lib/media/config";
 import { storageMode } from "@/lib/media/storage";
 
-const payloadSchema = z.object({ kind: z.enum(["image", "video", "frame"]) });
+const payloadSchema = z.object({ kind: z.enum(["image", "video"]) });
 
 /** Tells the dashboard uploader which storage is active. */
 export async function GET() {
@@ -37,13 +37,11 @@ export async function POST(request: Request) {
         if (!user || !can(user, "create", "media")) throw new Error("Unauthorized");
         const { kind } = payloadSchema.parse(JSON.parse(clientPayload ?? "{}"));
         if (!isAllowedPathname(pathname, kind)) throw new Error("Invalid pathname");
-        if (kind === "frame" && !can(user, "edit", "pages")) throw new Error("Unauthorized");
         const rules = rulesFor(kind);
         return {
           allowedContentTypes: [...rules.types],
           maximumSizeInBytes: rules.maxBytes,
-          addRandomSuffix: kind !== "frame",
-          allowOverwrite: kind === "frame",
+          addRandomSuffix: true,
           tokenPayload: JSON.stringify({ userId: user.id, kind }),
         };
       },

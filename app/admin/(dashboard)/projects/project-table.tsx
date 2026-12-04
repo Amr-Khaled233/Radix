@@ -96,8 +96,11 @@ export function ProjectTable({
           <div className="border-line aspect-video w-20 shrink-0 border">
             {p.cover ? <MediaThumb item={p.cover} className="size-full" /> : null}
           </div>
-          <div className="min-w-0">
-            <Link href={`/admin/projects/${p.id}`} className="text-foreground font-semibold hover:underline">
+          <div className="min-w-0 max-w-80">
+            <Link
+              href={`/admin/projects/${p.id}`}
+              className="text-foreground block truncate font-semibold hover:underline"
+            >
               {localized(p.title, locale)}
             </Link>
             <div>
@@ -111,7 +114,7 @@ export function ProjectTable({
       id: "client",
       header: t("projects.columns.client"),
       accessorFn: (row) => localized(row.clientName, locale),
-      cell: ({ getValue }) => <span className="text-muted">{getValue() as string}</span>,
+      cell: ({ getValue }) => <span className="text-muted block max-w-44 truncate">{getValue() as string}</span>,
     },
     {
       id: "categories",

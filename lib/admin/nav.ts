@@ -2,12 +2,12 @@ import { can, type Action, type Actor, type Resource } from "@/lib/auth/permissi
 
 export type NavKey =
   | "overview"
+  | "analytics"
   | "categories"
   | "projects"
   | "team"
   | "pages"
   | "home"
-  | "hero"
   | "about"
   | "process"
   | "privacy"
@@ -29,6 +29,7 @@ export type NavItem = {
 
 const NAV: NavItem[] = [
   { key: "overview", href: "/admin" },
+  { key: "analytics", href: "/admin/analytics", permission: ["view", "analytics"] },
   { key: "categories", href: "/admin/categories", permission: ["view", "categories"] },
   { key: "projects", href: "/admin/projects", permission: ["view", "projects"] },
   { key: "team", href: "/admin/team", permission: ["view", "team"] },
@@ -38,7 +39,6 @@ const NAV: NavItem[] = [
     permission: ["view", "pages"],
     children: [
       { key: "home", href: "/admin/pages/home" },
-      { key: "hero", href: "/admin/pages/hero" },
       { key: "about", href: "/admin/pages/about" },
       { key: "process", href: "/admin/pages/process" },
       { key: "privacy", href: "/admin/pages/privacy" },

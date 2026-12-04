@@ -15,6 +15,7 @@ export const RESOURCES = [
   "pages",
   "media",
   "messages",
+  "analytics",
 ] as const;
 export type Resource = (typeof RESOURCES)[number];
 
@@ -35,6 +36,7 @@ const GRANTS: Record<Role, Grant> = {
     team: ALL,
     pages: ALL,
     media: ALL,
+    analytics: ["view"],
     // Messages are not role-based: see lib/messages/scope.ts (pillar responsibility).
   },
   editor: {

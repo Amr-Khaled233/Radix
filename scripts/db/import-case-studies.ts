@@ -137,8 +137,7 @@ async function folderSets(): Promise<CaseStudySet[]> {
               data.captions?.[i] ?? (data.captionsFromAlt && data.alt[i] ? withoutName(data.alt[i]) : undefined),
           },
         ],
-        coverAlt: (item) =>
-          data.coverAlt ?? { en: `${item.title.en} — overview`, ar: `${item.title.ar} — نظرة عامة` },
+        coverAlt: (item) => data.coverAlt ?? { en: `${item.title.en} — overview`, ar: `${item.title.ar} — نظرة عامة` },
       });
     }
   }

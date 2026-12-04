@@ -158,7 +158,6 @@
       "team": "Team",
       "pages": "Pages & content",
       "home": "Home",
-      "hero": "Hero animation",
       "about": "About",
       "process": "Process",
       "privacy": "Privacy page",
@@ -172,7 +171,8 @@
       "viewSite": "View site",
       "openMenu": "Open navigation",
       "account": "Account menu",
-      "skip": "Skip to content"
+      "skip": "Skip to content",
+      "analytics": "Analytics"
     },
     "actions": {
       "save": "Save",
@@ -308,7 +308,6 @@
         "category": "Category",
         "project": "Project",
         "team": "Team member",
-        "hero": "Hero animation",
         "seo": "SEO defaults"
       }
     },
@@ -365,7 +364,7 @@
     "projects": {
       "label": "Portfolio",
       "title": "Projects",
-      "description": "Case studies, shown on the page of each pillar they belong to (and on the home page when featured). Only published ones appear on the site.",
+      "description": "Case studies, shown on the page of each pillar they belong to and in the home page archive (featured ones first). Only published ones appear on the site.",
       "new": "New project",
       "newTitle": "New project",
       "titleEn": "Title (English)",
@@ -416,7 +415,7 @@
       "resultLabel": "What it measures",
       "publishing": "Publishing",
       "statusField": "Status",
-      "featured": "Featured on the home page",
+      "featured": "Show first in the home page archive",
       "publishedAt": "Publish date",
       "seo": "Search & sharing",
       "preview": "Preview",
@@ -628,8 +627,8 @@
           "teamPreview": "Team preview",
           "closingCta": "Closing call to action"
         },
-        "hero": "Hero (static version)",
-        "heroHint": "Shown when the hero animation is off, and as its fallback.",
+        "hero": "Hero",
+        "heroHint": "The logo opens the home page; as visitors scroll it gives way to this headline and the calls to action.",
         "headline": "Headline",
         "primaryCta": "Primary button",
         "secondaryCta": "Secondary button",
@@ -698,124 +697,6 @@
         "textHint": "Defaults to the secondary brand statement."
       }
     },
-    "hero": {
-      "title": "Hero animation",
-      "description": "The full-screen video at the top of the home page. It plays forward as visitors scroll down and backward as they scroll up. Changes go live when you save.",
-      "enabled": "Show the hero animation",
-      "enabledHint": "When off, the home page uses the standard hero.",
-      "mode": "Mode",
-      "modes": {
-        "scrub": "Video scrub",
-        "frames": "Frame sequence",
-        "loop": "Autoplay loop",
-        "static": "Static poster"
-      },
-      "modeHints": {
-        "scrub": "Video time follows scroll. Needs a scrub-friendly encode.",
-        "frames": "Smoothest, especially on iPhone. Generate frames below.",
-        "loop": "Plays muted on a loop, not linked to scroll.",
-        "static": "Poster image only."
-      },
-      "assets": "Video & posters",
-      "desktopVideo": "Desktop video (16:9, MP4)",
-      "desktopWebm": "Desktop video (WebM, optional)",
-      "mobileVideo": "Mobile video (9:16 or 4:5, optional)",
-      "arVideo": "Arabic-specific video (optional)",
-      "arVideoHint": "Only needed if the footage itself contains text.",
-      "posterDesktop": "Desktop poster (required)",
-      "posterMobile": "Mobile poster (required)",
-      "posterHint": "Shown instantly on load and as the fallback.",
-      "useFrame": "Use current frame as poster",
-      "usingFrame": "Saving frame…",
-      "frames": "Frame sequence",
-      "framesHint": "Converts the video into WebP frames in this browser, then uploads them. Use Chrome or Edge and keep this tab open.",
-      "fps": "Frames per second",
-      "width": "Width",
-      "quality": "Quality",
-      "generateDesktop": "Generate desktop frames",
-      "generateMobile": "Generate mobile frames",
-      "regenerate": "Regenerate",
-      "generating": "Generating frames… {done} / {total}",
-      "uploadingFrames": "Uploading frames… {done} / {total}",
-      "framesReady": "{count} frames · {fps} fps · {width}px",
-      "noFrames": "No frames generated yet.",
-      "needVideo": "Choose a video first.",
-      "framesFailed": "Frame generation failed. Try another browser or a smaller width.",
-      "scroll": "Scroll & timing",
-      "scrollDesktop": "Scroll length on desktop",
-      "scrollMobile": "Scroll length on mobile",
-      "trim": "Trim",
-      "trimStart": "Start",
-      "trimEnd": "End",
-      "intro": "Intro autoplay",
-      "introOff": "Off",
-      "introTo": "Play to {percent}% on load",
-      "smoothing": "Smoothing",
-      "smoothingHint": "0 follows scroll directly; higher values feel smoother.",
-      "framing": "Framing",
-      "fit": "Fit",
-      "cover": "Cover",
-      "contain": "Contain",
-      "focalDesktop": "Focal point (desktop)",
-      "focalMobile": "Focal point (mobile)",
-      "focalHint": "Click the image to set what stays in view when cropped.",
-      "overlay": "Aubergine overlay",
-      "contrast": "Text contrast {ratio}:1",
-      "contrastOk": "Meets AA",
-      "contrastLow": "Too low — increase the overlay",
-      "beats": "Text beats",
-      "beatsHint": "Text that rises and fades in at points in the scroll. Real text, translated per language.",
-      "addBeat": "Add text beat",
-      "beat": "Beat",
-      "beatText": "Text",
-      "beatStyle": "Style",
-      "beatStyles": {
-        "label": "Label",
-        "display": "Display",
-        "h2": "Heading",
-        "body": "Body"
-      },
-      "beatInline": "Horizontal",
-      "beatBlock": "Vertical",
-      "inline": {
-        "start": "Start",
-        "center": "Center",
-        "end": "End"
-      },
-      "block": {
-        "top": "Top",
-        "middle": "Middle",
-        "bottom": "Bottom"
-      },
-      "from": "From %",
-      "to": "To %",
-      "controls": "Visitor controls",
-      "scrollHint": "Show “Scroll” hint",
-      "skipLink": "Show “Skip intro” link",
-      "exitLine": "Draw the surface line at the end",
-      "allowLoopOnSaveData": "On slow connections, play the mobile loop instead of the static poster",
-      "preview": "Live preview",
-      "previewDesktop": "Desktop",
-      "previewMobile": "Mobile",
-      "previewProgress": "Simulated scroll {percent}%",
-      "previewEmpty": "Choose a poster or video to preview.",
-      "revert": "Revert to previous",
-      "revertBody": "Replace the current hero settings with the previously published version?",
-      "reverted": "Previous version restored.",
-      "noPrevious": "No previous version yet.",
-      "posterRequired": "Add desktop and mobile posters before enabling a video mode.",
-      "warnings": {
-        "desktopSize": "The desktop video is {size}. Keep it under 12 MB, or use frame sequence mode.",
-        "mobileSize": "The mobile video is {size}. Keep it under 6 MB.",
-        "duration": "The video is {seconds} s long. 6–15 s works best.",
-        "width": "The video is {width}px wide. 1920px or less is enough."
-      },
-      "help": {
-        "title": "How to export a scrub-friendly video",
-        "intro": "Scrubbing needs frequent keyframes and no audio. Run these with ffmpeg:",
-        "note": "-g 1 makes every frame a keyframe: perfect scrubbing both ways, larger file. -g 2 to -g 5 is a lighter compromise. If the file is still too heavy, use frame sequence mode."
-      }
-    },
     "overview": {
       "label": "Overview",
       "welcome": "Welcome, {name}",
@@ -842,15 +723,72 @@
       "quick": "Quick actions",
       "newProject": "New project",
       "uploadMedia": "Upload media",
-      "editHero": "Edit hero animation",
       "openInbox": "Open inbox",
-      "viewAll": "View all"
+      "viewAll": "View all",
+      "analytics": "Visitors, last 7 days",
+      "views": "{count} page views",
+      "topProject": "Most viewed: {title}",
+      "noVisits": "No visits recorded yet.",
+      "openAnalytics": "Open analytics"
+    },
+    "analytics": {
+      "label": "Insights",
+      "title": "Analytics",
+      "description": "Who visits the site, which projects they open, what they click and where they go next. Counted on our own servers, without cookies.",
+      "range": "Period",
+      "days": "{count} days",
+      "kpi": {
+        "visitors": "Visitors",
+        "sessions": "Visits",
+        "views": "Page views",
+        "projectViews": "Project views",
+        "conversions": "Contact requests"
+      },
+      "conversionRate": "{rate} of visits",
+      "empty": "No visits recorded yet in this period. Data starts from the deploy that added analytics.",
+      "daily": "Page views per day",
+      "viewsShort": "views",
+      "visitorsShort": "visitors",
+      "topProjects": "Most viewed projects",
+      "topProjectsHint": "Case-study pages opened, and how many visits included them.",
+      "topClicks": "Most clicked buttons and links",
+      "topClicksHint": "What visitors press, and where it leads.",
+      "topPages": "Most viewed pages",
+      "flows": "Where visitors go next",
+      "flowsHint": "The most common moves from one page to the next in a visit.",
+      "entries": "Landing pages",
+      "entriesHint": "The first page of each visit.",
+      "referrers": "Coming from",
+      "referrersHint": "Other sites that sent visitors (direct visits and our own pages are left out).",
+      "direct": "Only direct visits so far.",
+      "devices": "Devices",
+      "languages": "Languages",
+      "device": {
+        "mobile": "Phone",
+        "tablet": "Tablet",
+        "desktop": "Computer"
+      },
+      "col": {
+        "project": "Project",
+        "views": "Views",
+        "sessions": "Visits",
+        "button": "Button / link",
+        "leadsTo": "Leads to",
+        "clicks": "Clicks",
+        "page": "Page",
+        "from": "From",
+        "to": "To",
+        "moves": "Moves",
+        "source": "Site",
+        "visits": "Visits"
+      },
+      "none": "Nothing yet.",
+      "privacy": "Privacy: no cookies and no raw IP addresses are stored. A visitor is an anonymous code that changes every day, so nobody can be followed across days. Visitors with Do Not Track or Global Privacy Control are not counted, nor are bots or dashboard pages. Data older than 13 months is deleted automatically."
     }
   },
   "site": {
     "hero": {
-      "scroll": "Scroll",
-      "skip": "Skip intro"
+      "scroll": "Scroll"
     },
     "home": {
       "allServices": "All services",
@@ -993,8 +931,7 @@
       "label": "Integrated creative & digital solutions",
       "who": "We are RADIX.",
       "words": ["Strategy.", "Creativity.", "Technology."],
-      "line": "One foundation for growth.",
-      "skip": "Skip"
+      "line": "One foundation for growth."
     }
   }
 }

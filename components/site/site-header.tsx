@@ -83,7 +83,11 @@ export async function SiteHeader() {
               <ServicesMenu label={t("services")} categories={categories} />
             </span>
             {categories.map((category) => (
-              <HeaderLink key={category.href} href={category.href} className={`${navLinkClass} hidden min-[90rem]:inline`}>
+              <HeaderLink
+                key={category.href}
+                href={category.href}
+                className={`${navLinkClass} hidden min-[90rem]:inline`}
+              >
                 {category.label}
               </HeaderLink>
             ))}

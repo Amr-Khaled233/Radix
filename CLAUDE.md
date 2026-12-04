@@ -1,6 +1,6 @@
 # RADIX Website — Project Rules for Claude Code
 
-This repo will become the RADIX marketing website + admin dashboard (CMS): bilingual EN/AR (RTL), light/dark, multi-admin, scroll-driven hero video, deployed on Vercel.
+This repo will become the RADIX marketing website + admin dashboard (CMS): bilingual EN/AR (RTL), light/dark, multi-admin, scroll-driven logo hero, first-party analytics, deployed on Vercel.
 
 ## Read first (every new session)
 1. `docs/BUILD_SPEC.md` — the full build spec. It is the source of truth for functionality.

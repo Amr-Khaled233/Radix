@@ -17,36 +17,6 @@ import { CtaLink, SectionHeading } from "./ui";
 
 type Digits = "western" | "arabic-indic";
 
-export function StandardHero({
-  copy,
-  locale,
-}: {
-  copy: { label: Localized; headline: Localized; body: Localized; primaryCta: Localized; secondaryCta: Localized };
-  locale: Locale;
-}) {
-  return (
-    <Reveal as="section" className="container-site pt-fib-55 pb-fib-55">
-      {t(copy.label, locale) ? <p className="type-label text-label reveal-rise">{t(copy.label, locale)}</p> : null}
-      <div className="grid gap-fib-34 pt-fib-21 lg:grid-cols-12 lg:items-end">
-        <h1 className="type-display text-foreground reveal-lift text-balance lg:col-span-8">
-          {t(copy.headline, locale)}
-        </h1>
-        <div className="reveal-rise space-y-fib-21 lg:col-span-4">
-          {t(copy.body, locale) ? <p className="type-body-lg text-muted">{t(copy.body, locale)}</p> : null}
-          <div className="flex flex-wrap gap-3">
-            {t(copy.primaryCta, locale) ? <CtaLink href="/contact">{t(copy.primaryCta, locale)}</CtaLink> : null}
-            {t(copy.secondaryCta, locale) ? (
-              <CtaLink href="/services" variant="secondary">
-                {t(copy.secondaryCta, locale)}
-              </CtaLink>
-            ) : null}
-          </div>
-        </div>
-      </div>
-    </Reveal>
-  );
-}
-
 /** The four pillars, opened by the surface line, strata and core lines (surface first, foundation second). */
 export function PillarsSection({
   copy,
@@ -150,7 +120,9 @@ export async function WorkArchiveSection({
   if (!projects.length) return null;
   const tA = await getTranslations("site.archive");
   const names = new Map(categories.map((c) => [c.id, t(c.name, locale)]));
-  const files: ArchiveFile[] = projects.map((p) => ({
+  // Featured projects come first; otherwise the dashboard order is kept.
+  const ordered = [...projects.filter((p) => p.isFeatured), ...projects.filter((p) => !p.isFeatured)];
+  const files: ArchiveFile[] = ordered.map((p) => ({
     slug: p.slug,
     href: projectPath(p.pillarSlug, p.slug),
     folder: p.pillarSlug,

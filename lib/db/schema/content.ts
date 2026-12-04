@@ -341,3 +341,36 @@ export const auditLog = pgTable(
     index("audit_log_entity_idx").on(table.entityType, table.entityId),
   ],
 );
+
+// ---------------------------------------------------------------------------
+// Site analytics (first party, cookieless). Visitors are a salted hash of IP
+// and browser that changes every day, so no visitor can be followed across
+// days and no raw IP or cookie is stored. Rows older than 13 months are
+// pruned on ingest (app/api/track/route.ts).
+// ---------------------------------------------------------------------------
+
+export const analyticsEventType = pgEnum("analytics_event_type", ["pageview", "click", "conversion"]);
+
+export const analyticsEvents = pgTable(
+  "analytics_events",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    type: analyticsEventType().notNull(),
+    /** Path without the locale prefix, e.g. /services/brand/genz. */
+    path: text().notNull(),
+    locale: text(),
+    /** Set on case-study pages (and clicks made there). */
+    pillarSlug: text(),
+    projectSlug: text(),
+    /** Clicks: the visible label and where it leads. Conversions: the event name. */
+    label: text(),
+    target: text(),
+    /** Page views: the external site the visitor came from (host only). */
+    referrer: text(),
+    device: text().notNull(),
+    visitorId: text().notNull(),
+    sessionId: text().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index().on(t.createdAt), index().on(t.type, t.createdAt), index().on(t.projectSlug, t.createdAt)],
+);

@@ -50,7 +50,9 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Images are served as stored (WebP prepared on import; large uploads are scaled down in the browser, lib/media/upload-client.ts): Vercel's
+    // optimizer has a monthly quota on Hobby, and past it every new size answers 402 (broken images).
+    unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: BLOB_HOST }],
     // Development uploads stored on disk (see lib/media/storage.ts).
     localPatterns: [{ pathname: "/api/media/local/**" }, { pathname: "/brand/**" }, { pathname: "/icons/**" }],

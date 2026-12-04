@@ -5,7 +5,6 @@ import { TAGS } from "@/lib/cache/tags";
 import { db } from "@/lib/db/client";
 import {
   categories,
-  frameSequences,
   media,
   projectCategories,
   projectMedia,
@@ -341,32 +340,6 @@ export async function getTeamMemberPage(slug: string) {
     work: work.filter((w) => pillars.has(w.id)).map((w) => ({ ...w, pillarSlug: pillars.get(w.id)! })),
   };
 }
-
-/** Hero animation config with resolved assets and frame sequences. */
-export async function getHero() {
-  "use cache";
-  cacheLife("max");
-  cacheTag(TAGS.settings("hero"), TAGS.media);
-  const hero = (await getSetting("hero")).current;
-  if (!hasDb()) return { config: hero, media: {} as Record<string, MediaRef>, frames: {} as Record<string, FrameRef> };
-  const ids = [hero.frames.desktop, hero.frames.mobile].filter((id): id is string => Boolean(id));
-  const [files, seqRows] = await Promise.all([
-    mediaMap(Object.values(hero.assets)),
-    ids.length ? db.select().from(frameSequences).where(inArray(frameSequences.id, ids)) : Promise.resolve([]),
-  ]);
-  return {
-    config: hero,
-    media: Object.fromEntries(files),
-    frames: Object.fromEntries(
-      seqRows.map((s) => [
-        s.id,
-        { baseUrl: s.basePath, frameCount: s.frameCount, width: s.width, height: s.height, fps: s.fps },
-      ]),
-    ) as Record<string, FrameRef>,
-  };
-}
-
-export type FrameRef = { baseUrl: string; frameCount: number; width: number; height: number; fps: number };
 
 /** Slugs for generateStaticParams (a placeholder keeps Cache Components builds valid when empty). */
 export async function getPublicSlugs() {

@@ -660,105 +660,104 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
 }
 
 /* ------------------------------------------------------------------------
- * 10. Home intro (components/site/home-intro.tsx). Shown only when the
- *     inline script in app/[locale]/page.tsx sets html[data-intro="play"]:
- *     first visit of the session, motion allowed, JavaScript on. Section
- *     reveals wait under it and start as it lifts.
+ * 10. Brand hero (components/site/brand-hero.tsx): a stage pinned with
+ *     position: sticky and driven by native scroll. Hidden states apply
+ *     only with JavaScript and motion allowed; otherwise every beat is
+ *     shown in order.
  * --------------------------------------------------------------------- */
-.intro {
-  display: none;
+.bh {
+  position: relative;
 }
-html[data-intro="play"] .intro {
-  display: block;
-}
-html[data-intro="play"] [data-revealed] :is(.reveal-surface, .reveal-rise, .reveal-lift, .reveal-core, .reveal-settle) {
-  animation-play-state: paused;
-}
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  color: var(--palette-ivory);
-  /* Failsafe: never stays up if the script stops. */
-  animation: intro-failsafe 1ms linear 12s forwards;
-}
-@keyframes intro-failsafe {
-  to {
-    visibility: hidden;
-  }
-}
-.intro-half {
-  position: absolute;
-  inset-inline: 0;
-  height: 50.5%;
-  background-color: var(--palette-aubergine);
-}
-.intro-half--top {
-  top: 0;
-}
-.intro-half--bottom {
-  bottom: 0;
-}
-.intro-line {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 2px;
-  background-color: var(--palette-violet);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-[dir="rtl"] .intro-line {
-  transform-origin: right center;
-}
-.intro-stage {
-  position: absolute;
-  inset: 0;
+.bh-stage {
+  position: relative;
   display: grid;
-  place-items: center;
-  padding-inline: var(--gutter);
 }
-.intro-stage > * {
+.bh-layer {
   grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.intro-logo {
-  width: min(78vw, 560px);
+.bh-logo-wrap {
+  padding: 89px var(--gutter) 55px;
+}
+.bh-logo {
+  width: min(78vw, 620px);
   height: auto;
   overflow: visible;
+  direction: ltr;
 }
-.intro-logo path {
+.bh-logo path {
   transform-box: view-box;
-  opacity: 0;
 }
-.intro-who {
-  width: min(100%, var(--max-content));
-  text-align: start;
+.bh-who,
+.bh-hero-layer > div {
+  padding-block: 55px;
 }
-.intro-who [data-part] {
-  opacity: 0;
+.bh-hero-layer > div {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
-.intro-mask {
+.bh-mask {
   display: block;
   overflow: hidden;
   padding-bottom: 0.08em;
 }
-.intro-mask > span {
+.bh-mask > span {
   display: block;
 }
-.intro-skip {
-  position: absolute;
-  inset-inline-end: var(--gutter);
-  bottom: 24px;
-  z-index: 1;
-  min-height: 44px;
-  padding-inline: 12px;
-  border: 1px solid color-mix(in srgb, var(--palette-ivory) 30%, var(--palette-aubergine));
-  color: var(--palette-ivory);
+.bh-line,
+.bh-hint {
+  display: none;
 }
-.intro-skip:hover {
-  border-color: var(--palette-ivory);
+@media (prefers-reduced-motion: no-preference) {
+  .js .bh {
+    height: 420svh;
+  }
+  .js .bh-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .js .bh-who [data-who],
+  .js .bh-hero-layer [data-hero] {
+    opacity: 0;
+  }
+  .js .bh-mask > span {
+    transform: translateY(105%);
+  }
+  .js .bh-line {
+    display: block;
+    margin-bottom: 34px;
+    height: 1px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+  [dir="rtl"] .js .bh-line,
+  .js [dir="rtl"] .bh-line {
+    transform-origin: right center;
+  }
+  .js .bh-hero-layer {
+    align-items: flex-end;
+  }
+  .js .bh-hero-layer > div {
+    padding-bottom: 12svh;
+  }
+  .js .bh-hint {
+    display: block;
+    position: absolute;
+    bottom: 24px;
+    inset-inline: 0;
+    text-align: center;
+  }
 }
-.intro-skip:focus-visible {
-  outline: 2px solid var(--palette-lavender);
-  outline-offset: 2px;
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .js .bh {
+    height: 360svh;
+  }
 }

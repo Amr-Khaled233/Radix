@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   const file = form.get("file");
   const kind = String(form.get("kind")) as UploadKind;
   const requested = String(form.get("pathname") ?? "");
-  if (!(file instanceof File) || !["image", "video", "frame"].includes(kind)) {
+  if (!(file instanceof File) || !["image", "video"].includes(kind)) {
     return NextResponse.json({ error: "Invalid upload" }, { status: 400 });
   }
   const rules = rulesFor(kind);
@@ -25,10 +25,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "File type or size not allowed" }, { status: 400 });
   }
 
-  // Mirror Blob's random suffix for media; frames keep their exact path.
+  // Mirror Blob's random suffix.
   const ext = path.extname(requested);
-  const pathname =
-    kind === "frame" ? requested : `${requested.slice(0, -ext.length)}-${randomUUID().slice(0, 8)}${ext}`;
+  const pathname = `${requested.slice(0, -ext.length)}-${randomUUID().slice(0, 8)}${ext}`;
   const target = localFilePath(pathname);
   if (!target) return NextResponse.json({ error: "Invalid path" }, { status: 400 });
 

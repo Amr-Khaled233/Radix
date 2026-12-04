@@ -7,6 +7,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { Icon } from "@/components/brand/icon";
 import { contactSchema, type ContactInput } from "@/lib/site/contact-schema";
 import { cn } from "@/lib/cn";
+import { track } from "@/components/site/tracker";
 import { submitContact } from "./actions";
 
 type Option = { id: string; name: string };
@@ -37,6 +38,7 @@ export function ContactForm({ categories }: { categories: Option[] }) {
     const result = await submitContact({ ...values, locale });
     if (result.ok) {
       setStatus("sent");
+      track({ type: "conversion", label: "contact_submitted" });
       reset();
       return;
     }

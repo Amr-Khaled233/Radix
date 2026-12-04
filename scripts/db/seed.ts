@@ -241,7 +241,6 @@ const SEED_SETTINGS: Partial<Record<SettingsKey, unknown>> = {
   contact: {},
   locale: {},
   footer: { text: brandCopy.statement, arNeedsReview: true },
-  hero: {},
 };
 
 async function main() {

@@ -102,73 +102,6 @@ export const footerSchema = z.object({
   ...review,
 });
 
-// ---------------------------------------------------------------------------
-// Hero animation (spec §4A)
-// ---------------------------------------------------------------------------
-
-export const HERO_MODES = ["scrub", "frames", "loop", "static"] as const;
-const focal = z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) });
-
-export const heroBeatSchema = z.object({
-  id: z.string(),
-  text: L,
-  style: z.enum(["label", "display", "h2", "body"]),
-  position: z.object({ inline: z.enum(["start", "center", "end"]), block: z.enum(["top", "middle", "bottom"]) }),
-  from: z.number().min(0).max(100),
-  to: z.number().min(0).max(100),
-  visible: z.boolean().default(true),
-});
-
-export const heroConfigSchema = z.object({
-  enabled: z.boolean().default(false),
-  mode: z.enum(HERO_MODES).default("scrub"),
-  assets: z
-    .object({
-      desktopMp4: z.uuid().nullable().default(null),
-      desktopWebm: z.uuid().nullable().default(null),
-      mobileMp4: z.uuid().nullable().default(null),
-      posterDesktop: z.uuid().nullable().default(null),
-      posterMobile: z.uuid().nullable().default(null),
-      arVideo: z.uuid().nullable().default(null),
-    })
-    .default({
-      desktopMp4: null,
-      desktopWebm: null,
-      mobileMp4: null,
-      posterDesktop: null,
-      posterMobile: null,
-      arVideo: null,
-    }),
-  frames: z
-    .object({ desktop: z.uuid().nullable().default(null), mobile: z.uuid().nullable().default(null) })
-    .default({ desktop: null, mobile: null }),
-  scrollLength: z
-    .object({ desktop: z.number().min(150).max(600).default(300), mobile: z.number().min(100).max(400).default(200) })
-    .default({ desktop: 300, mobile: 200 }),
-  trim: z
-    .object({ start: z.number().min(0).default(0), end: z.number().nullable().default(null) })
-    .default({ start: 0, end: null }),
-  introAutoplayTo: z.number().min(0).max(100).nullable().default(null),
-  smoothing: z.number().min(0).max(1).default(0.15),
-  fit: z.enum(["cover", "contain"]).default("cover"),
-  focal: z
-    .object({ desktop: focal, mobile: focal })
-    .default({ desktop: { x: 0.5, y: 0.5 }, mobile: { x: 0.5, y: 0.5 } }),
-  overlayOpacity: z.number().min(0).max(80).default(40),
-  beats: z.array(heroBeatSchema).default([]),
-  toggles: z
-    .object({ scrollHint: z.boolean(), skipLink: z.boolean(), exitSurfaceLine: z.boolean() })
-    .default({ scrollHint: true, skipLink: true, exitSurfaceLine: true }),
-  allowLoopOnSaveData: z.boolean().default(false),
-});
-export type HeroConfig = z.infer<typeof heroConfigSchema>;
-
-export const heroSchema = z.object({
-  current: heroConfigSchema.default(heroConfigSchema.parse({})),
-  previous: heroConfigSchema.nullable().default(null),
-  ...review,
-});
-
 export const SETTINGS_SCHEMAS = {
   general: generalSchema,
   seo: seoSchema,
@@ -179,7 +112,6 @@ export const SETTINGS_SCHEMAS = {
   contact: contactSchema,
   locale: localeSchema,
   footer: footerSchema,
-  hero: heroSchema,
 } as const;
 
 export type SettingsKey = keyof typeof SETTINGS_SCHEMAS;

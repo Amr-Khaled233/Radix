@@ -19,6 +19,8 @@ import {
 } from "@/lib/db/schema";
 import { completeness, type Localized } from "@/lib/localized";
 import { countNewMessages, getMessageScope, scopeWhere } from "@/lib/messages/access";
+import { analyticsSummary } from "@/lib/analytics/report";
+import { t as localized } from "@/lib/localized";
 
 /** Counts items whose Arabic is missing (required fields) or still flagged for review. */
 async function translationGaps() {
@@ -73,6 +75,7 @@ export default async function OverviewPage() {
       .limit(8),
     translationGaps(),
   ]);
+  const insights = can(user, "view", "analytics") ? await analyticsSummary() : null;
   const totalGaps = Object.values(gaps).reduce((a, b) => a + b, 0);
 
   type StatKey = "published" | "drafts" | "categories" | "team" | "messages";
@@ -87,7 +90,6 @@ export default async function OverviewPage() {
   const quick = [
     can(user, "create", "projects") && { href: "/admin/projects", label: t("overview.newProject") },
     can(user, "create", "media") && { href: "/admin/media", label: t("overview.uploadMedia") },
-    can(user, "edit", "pages") && { href: "/admin/pages/hero", label: t("overview.editHero") },
     showMessages && { href: "/admin/messages", label: t("overview.openInbox") },
   ].filter(Boolean) as { href: string; label: string }[];
 
@@ -107,6 +109,29 @@ export default async function OverviewPage() {
           </li>
         ))}
       </ul>
+
+      {insights ? (
+        <Link
+          href="/admin/analytics"
+          className="bg-surface border-line hover:border-line-strong mt-4 flex flex-wrap items-center gap-x-8 gap-y-2 border p-5"
+        >
+          <span className="type-label text-label">{t("overview.analytics")}</span>
+          <span className="text-foreground font-mono text-3xl tabular-nums">
+            <bdi>{format.number(insights.visitors)}</bdi>
+          </span>
+          <span className="text-muted text-sm">
+            {insights.views ? t("overview.views", { count: insights.views }) : t("overview.noVisits")}
+          </span>
+          {insights.topProject ? (
+            <span className="text-muted text-sm">
+              {t("overview.topProject", { title: localized(insights.topProject.title, locale) })}
+            </span>
+          ) : null}
+          <span className="text-foreground ms-auto text-sm underline underline-offset-4">
+            {t("overview.openAnalytics")}
+          </span>
+        </Link>
+      ) : null}
 
       <div className="mt-8 grid gap-6 xl:grid-cols-3">
         {showMessages ? (

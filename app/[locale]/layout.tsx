@@ -8,6 +8,7 @@ import { t as localized } from "@/lib/localized";
 import { getSetting } from "@/lib/site/data";
 import { siteOrigin } from "@/lib/site/seo";
 import { SiteAnalytics } from "@/components/site/analytics";
+import { Tracker } from "@/components/site/tracker";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { RouteMemory } from "@/components/site/route-memory";
 import { TouchFocus } from "@/components/site/touch-focus";
@@ -69,6 +70,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             <RouteMemory />
           </ThemeProvider>
           <SiteAnalytics />
+          <Tracker />
         </NextIntlClientProvider>
         {/* Start the reveal for blocks already in view right after parsing, before hydration (keeps LCP early). */}
         <script

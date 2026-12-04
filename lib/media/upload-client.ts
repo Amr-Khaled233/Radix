@@ -33,6 +33,31 @@ function slugifyName(name: string) {
   return `${base || "file"}${ext}`;
 }
 
+/** Longest side of an uploaded photo; larger ones are scaled down. */
+const MAX_IMAGE_SIDE = 2400;
+
+/**
+ * Images are served as stored (no image optimizer), so a large photo is scaled down and re-encoded
+ * as WebP in the browser before upload. Anything that can't be decoded is uploaded unchanged.
+ */
+async function prepareImage(file: File | Blob, pathname: string): Promise<{ file: File | Blob; pathname: string }> {
+  if (file.size < 400 * 1024 || typeof createImageBitmap !== "function") return { file, pathname };
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const webp = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.85));
+    if (!webp || webp.type !== "image/webp" || webp.size >= file.size) return { file, pathname };
+    return { file: webp, pathname: pathname.replace(/\.[a-z0-9]+$/i, "") + ".webp" };
+  } catch {
+    return { file, pathname };
+  }
+}
+
 /**
  * Uploads a file from the browser: Vercel Blob client upload (multipart for
  * large files) or the local development endpoint. Validates type and size first.
@@ -45,7 +70,8 @@ export async function uploadFile(
   if (!rules.types.includes(file.type)) throw new UploadError("type");
   if (file.size > rules.maxBytes) throw new UploadError("size");
 
-  const pathname = options.pathname ?? `media/${slugifyName(options.name ?? (file as File).name ?? "file")}`;
+  let pathname = options.pathname ?? `media/${slugifyName(options.name ?? (file as File).name ?? "file")}`;
+  if (options.kind === "image") ({ file, pathname } = await prepareImage(file, pathname));
   const mode = await storageMode();
   if (mode === "unavailable") throw new UploadError("unavailable");
 

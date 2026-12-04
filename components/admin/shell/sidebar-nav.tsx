@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BarChart3,
   FileText,
   FolderKanban,
   Image as ImageIcon,
@@ -22,6 +23,7 @@ import { uiIcon } from "../ui-icon";
 
 const ICONS: Partial<Record<NavKey, LucideIcon>> = {
   overview: LayoutGrid,
+  analytics: BarChart3,
   categories: Layers,
   projects: FolderKanban,
   team: Users,
