@@ -586,6 +586,53 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
 .archive-hint-touch {
   display: none;
 }
+/* An inner folder: a back panel with its tab, the covers peeking out, a front panel. */
+.archive-folder {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+}
+.archive-folder__back {
+  position: absolute;
+  inset: 10% 0 0;
+  background-color: var(--card-line);
+}
+.archive-folder__back::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  inset-inline-start: 0;
+  width: 38%;
+  height: 11%;
+  background-color: var(--card-line);
+}
+.archive-folder__paper {
+  position: absolute;
+  inset: 16% 10% 22%;
+  overflow: hidden;
+  background-color: var(--inverse);
+  border: 2px solid var(--surface);
+  transform: translateX(calc((var(--i) - 1) * 14%)) rotate(calc((var(--i) - 1) * 5deg));
+  transition: transform var(--duration-hover) var(--ease-brand);
+}
+.group:hover .archive-folder__paper {
+  transform: translate(calc((var(--i) - 1) * 20%), -10%) rotate(calc((var(--i) - 1) * 8deg));
+}
+.archive-folder__front {
+  position: absolute;
+  inset: 45% 0 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 8px;
+  background-color: var(--card);
+  border-top: 2px solid var(--accent);
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .archive-folder__paper {
+    transform: translateX(calc((var(--i) - 1) * 14%)) rotate(calc((var(--i) - 1) * 5deg));
+  }
+}
 .archive-arena {
   position: relative;
   height: 100%;
@@ -698,7 +745,7 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
   align-self: stretch;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
 }
 .bh-mask {
   display: block;
@@ -708,7 +755,6 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
 .bh-mask > span {
   display: block;
 }
-.bh-line,
 .bh-hint {
   display: none;
 }
@@ -728,25 +774,6 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
   }
   .js .bh-mask > span {
     transform: translateY(105%);
-  }
-  .js .bh-line {
-    display: block;
-    margin-bottom: 34px;
-    height: 1px;
-    background-color: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left center;
-    pointer-events: none;
-  }
-  [dir="rtl"] .js .bh-line,
-  .js [dir="rtl"] .bh-line {
-    transform-origin: right center;
-  }
-  .js .bh-hero-layer {
-    align-items: flex-end;
-  }
-  .js .bh-hero-layer > div {
-    padding-bottom: 12svh;
   }
   .js .bh-hint {
     display: block;

@@ -115,6 +115,7 @@ export async function updateProject(projectId: string, input: z.input<typeof pro
           externalUrl: data.externalUrl || null,
           status,
           isFeatured: mayPublish ? data.isFeatured : current.isFeatured,
+          archiveFolder: data.archiveFolder || null,
           publishedAt,
           seoTitle: data.seoTitle,
           seoDescription: data.seoDescription,

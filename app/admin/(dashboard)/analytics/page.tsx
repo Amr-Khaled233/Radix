@@ -5,7 +5,8 @@ import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/admin/page-header";
 import { getAdminLocale } from "@/lib/admin/locale";
-import { analyticsReport, RANGES, type Range } from "@/lib/analytics/report";
+import { analyticsReport, RANGES, viewedProjects, type Range } from "@/lib/analytics/report";
+import { ProjectFilter } from "./project-filter";
 import { can } from "@/lib/auth/permissions";
 import { requireAdminPage } from "@/lib/auth/session";
 import { cn } from "@/lib/cn";
@@ -16,16 +17,30 @@ export async function generateMetadata() {
   return { title: t("title") };
 }
 
-export default async function AnalyticsPage({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
+export default async function AnalyticsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ days?: string; project?: string }>;
+}) {
   const user = await requireAdminPage();
   if (!can(user, "view", "analytics")) notFound();
   await connection();
   const locale = await getAdminLocale();
   const t = await getTranslations({ locale, namespace: "admin.analytics" });
   const format = await getFormatter({ locale });
-  const requested = Number((await searchParams).days);
+  const query = await searchParams;
+  const requested = Number(query.days);
   const days: Range = (RANGES as readonly number[]).includes(requested) ? (requested as Range) : 30;
-  const report = await analyticsReport(days);
+  const viewed = await viewedProjects(days);
+  const project = viewed.find((p) => p.slug === query.project)?.slug ?? null;
+  const report = await analyticsReport(days, project);
+  const projectOptions = viewed.map((p) => ({
+    slug: p.slug!,
+    title: localized(p.title, locale) || p.slug!,
+    views: p.views,
+  }));
+  const projectTitle = project ? projectOptions.find((p) => p.slug === project)?.title : null;
+  const rangeHref = (r: number) => `/admin/analytics?days=${r}${project ? `&project=${project}` : ""}`;
   const n = (v: number) => format.number(v);
   const pct = (v: number, total: number) => (total ? format.number(v / total, { style: "percent" }) : "—");
   const empty = report.totals.views === 0;
@@ -46,25 +61,42 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         title={t("title")}
         description={t("description")}
         actions={
-          <div role="group" aria-label={t("range")} className="flex">
-            {RANGES.map((r) => (
-              <Link
-                key={r}
-                href={`/admin/analytics?days=${r}`}
-                aria-current={r === days ? "page" : undefined}
-                className={cn(
-                  "type-label border px-4 py-2 -ms-px first:ms-0",
-                  r === days
-                    ? "bg-foreground text-background border-foreground"
-                    : "border-line hover:border-line-strong",
-                )}
-              >
-                {t("days", { count: r })}
-              </Link>
-            ))}
+          <div className="flex flex-wrap items-center gap-4">
+            <ProjectFilter
+              projects={projectOptions}
+              value={project}
+              allLabel={t("allProjects")}
+              label={t("projectFilter")}
+            />
+            <div role="group" aria-label={t("range")} className="flex">
+              {RANGES.map((r) => (
+                <Link
+                  key={r}
+                  href={rangeHref(r)}
+                  aria-current={r === days ? "page" : undefined}
+                  className={cn(
+                    "type-label border px-4 py-2 -ms-px first:ms-0",
+                    r === days
+                      ? "bg-foreground text-background border-foreground"
+                      : "border-line hover:border-line-strong",
+                  )}
+                >
+                  {t("days", { count: r })}
+                </Link>
+              ))}
+            </div>
           </div>
         }
       />
+
+      {projectTitle ? (
+        <p className="border-accent bg-accent/10 text-foreground mb-4 border-s-2 px-4 py-3 text-sm">
+          {t("projectScope", { title: projectTitle })}{" "}
+          <Link href={`/admin/analytics?days=${days}`} className="underline underline-offset-4">
+            {t("clearProject")}
+          </Link>
+        </p>
+      ) : null}
 
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         {kpis.map((k) => (
@@ -106,24 +138,29 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       </Panel>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
-        <Panel title={t("topProjects")} hint={t("topProjectsHint")}>
-          <Table
-            head={[t("col.project"), t("col.views"), t("col.sessions")]}
-            rows={report.projects.map((p) => [
-              p.id ? (
-                <Link href={`/admin/projects/${p.id}`} className="hover:text-focus underline-offset-4 hover:underline">
-                  {localized(p.title ?? { en: p.slug ?? "", ar: p.slug ?? "" }, locale) || p.slug}
-                </Link>
-              ) : (
-                p.slug
-              ),
-              n(p.views),
-              n(p.sessions),
-            ])}
-            bars={report.projects.map((p) => p.views)}
-            emptyLabel={t("none")}
-          />
-        </Panel>
+        {!project ? (
+          <Panel title={t("topProjects")} hint={t("topProjectsHint")}>
+            <Table
+              head={[t("col.project"), t("col.views"), t("col.sessions")]}
+              rows={report.projects.map((p) => [
+                p.slug ? (
+                  <Link
+                    href={`/admin/analytics?days=${days}&project=${p.slug}`}
+                    className="hover:text-focus underline-offset-4 hover:underline"
+                  >
+                    {localized(p.title ?? { en: p.slug ?? "", ar: p.slug ?? "" }, locale) || p.slug}
+                  </Link>
+                ) : (
+                  p.slug
+                ),
+                n(p.views),
+                n(p.sessions),
+              ])}
+              bars={report.projects.map((p) => p.views)}
+              emptyLabel={t("none")}
+            />
+          </Panel>
+        ) : null}
 
         <Panel title={t("topClicks")} hint={t("topClicksHint")}>
           <Table
@@ -142,16 +179,18 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           />
         </Panel>
 
-        <Panel title={t("topPages")}>
-          <Table
-            head={[t("col.page"), t("col.views"), t("col.sessions")]}
-            rows={report.pages.map((p) => [<Path key="p" path={p.path} />, n(p.views), n(p.sessions)])}
-            bars={report.pages.map((p) => p.views)}
-            emptyLabel={t("none")}
-          />
-        </Panel>
+        {!project ? (
+          <Panel title={t("topPages")}>
+            <Table
+              head={[t("col.page"), t("col.views"), t("col.sessions")]}
+              rows={report.pages.map((p) => [<Path key="p" path={p.path} />, n(p.views), n(p.sessions)])}
+              bars={report.pages.map((p) => p.views)}
+              emptyLabel={t("none")}
+            />
+          </Panel>
+        ) : null}
 
-        <Panel title={t("flows")} hint={t("flowsHint")}>
+        <Panel title={project ? t("projectFlows") : t("flows")} hint={project ? t("projectFlowsHint") : t("flowsHint")}>
           <Table
             head={[t("col.from"), t("col.to"), t("col.moves")]}
             rows={report.flows.map((f) => [<Path key="f" path={f.from} />, <Path key="t" path={f.to} />, n(f.moves)])}
@@ -160,14 +199,16 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           />
         </Panel>
 
-        <Panel title={t("entries")} hint={t("entriesHint")}>
-          <Table
-            head={[t("col.page"), t("col.sessions")]}
-            rows={report.entries.map((e) => [<Path key="p" path={e.path} />, n(e.sessions)])}
-            bars={report.entries.map((e) => e.sessions)}
-            emptyLabel={t("none")}
-          />
-        </Panel>
+        {!project ? (
+          <Panel title={t("entries")} hint={t("entriesHint")}>
+            <Table
+              head={[t("col.page"), t("col.sessions")]}
+              rows={report.entries.map((e) => [<Path key="p" path={e.path} />, n(e.sessions)])}
+              bars={report.entries.map((e) => e.sessions)}
+              emptyLabel={t("none")}
+            />
+          </Panel>
+        ) : null}
 
         <Panel title={t("referrers")} hint={t("referrersHint")}>
           <Table

@@ -175,6 +175,8 @@ export const projects = pgTable(
     externalUrl: text(),
     status: projectStatus().notNull().default("draft"),
     isFeatured: boolean().notNull().default(false),
+    /** Folder inside the pillar in the home archive (lib/site/archive-folders.ts); null = automatic. */
+    archiveFolder: text(),
     sortOrder: integer().notNull().default(0),
     publishedAt: timestamp({ withTimezone: true }),
     ...seoColumns(),

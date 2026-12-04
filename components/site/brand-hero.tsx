@@ -43,13 +43,15 @@ const T = {
     [0.44, 0.52], // the three words
     [0.5, 0.56], // closing line
   ],
-  whoOut: [0.62, 0.7],
-  line: [0.64, 0.76],
+  /** Each who-we-are line leaves upward in turn, starting here, while the headline rises in. */
+  whoOut: 0.6,
+  whoOutStep: 0.022,
+  whoOutSpan: 0.07,
   hero: [
-    [0.72, 0.78], // label
-    [0.74, 0.84], // headline
-    [0.8, 0.88], // body
-    [0.84, 0.92], // calls to action
+    [0.66, 0.74], // label
+    [0.68, 0.8], // headline
+    [0.74, 0.84], // body
+    [0.78, 0.88], // calls to action
   ],
 } as const;
 
@@ -58,7 +60,7 @@ type HeroCopy = { label: string; headline: string; body: string; primaryCta: str
 /**
  * The home hero when no hero video is set: a pinned stage driven by native scroll. The RADIX logo is
  * on screen first; scrolling takes it apart piece by piece, then says who we are in three beats,
- * draws the surface line and lands on the headline and calls to action. With reduced motion the
+ * and hands over in place to the headline and calls to action. With reduced motion the
  * stage is not pinned and everything is shown in order.
  */
 export function BrandHero({ copy }: { copy: HeroCopy }) {
@@ -75,9 +77,7 @@ export function BrandHero({ copy }: { copy: HeroCopy }) {
 
     const paths = [...section.querySelectorAll<SVGPathElement>(".bh-logo path")];
     const who = [...section.querySelectorAll<HTMLElement>("[data-who]")];
-    const whoBlock = section.querySelector<HTMLElement>(".bh-who")!;
     const hero = [...section.querySelectorAll<HTMLElement>("[data-hero]")];
-    const line = section.querySelector<HTMLElement>(".bh-line")!;
     const hint = section.querySelector<HTMLElement>(".bh-hint")!;
     paths.forEach((path, i) => ICON.has(i) && (path.style.transformOrigin = ICON_ORIGIN));
 
@@ -126,30 +126,28 @@ export function BrandHero({ copy }: { copy: HeroCopy }) {
             : "";
       });
 
-      // 2. Who we are, line by line, then it lifts away.
+      // 2. Who we are, line by line; then each line slides up and out in turn.
       who.forEach((el, i) => {
         const [s, e] = T.who[i] ?? T.who[T.who.length - 1]!;
         const q = win(p, s, e);
+        const startOut = T.whoOut + i * T.whoOutStep;
+        const out = win(p, startOut, startOut + T.whoOutSpan);
         const inner = el.firstElementChild as HTMLElement | null;
         if (el.dataset.who === "mask" && inner) {
-          el.style.opacity = q > 0 ? "1" : "0";
-          inner.style.transform = `translateY(${(1 - q) * 105}%)`;
+          el.style.opacity = q > 0 && out < 1 ? "1" : "0";
+          inner.style.transform = `translateY(${out ? -out * 105 : (1 - q) * 105}%)`;
         } else {
-          el.style.opacity = String(q);
-          el.style.transform = `translateY(${(1 - q) * 14}px)`;
+          el.style.opacity = String(q * (1 - out));
+          el.style.transform = `translateY(${out ? -out * 24 : (1 - q) * 14}px)`;
         }
       });
-      const out = win(p, T.whoOut[0], T.whoOut[1]);
-      whoBlock.style.opacity = String(1 - out);
-      whoBlock.style.transform = out ? `translateY(${-out * 48}px)` : "";
 
-      // 3. The surface line draws across, and the headline lands on it.
-      line.style.transform = `scaleX(${win(p, T.line[0], T.line[1])})`;
+      // 3. In the same place, the headline and calls to action rise in.
       hero.forEach((el, i) => {
         const [s, e] = T.hero[i] ?? T.hero[T.hero.length - 1]!;
         const q = win(p, s, e);
         el.style.opacity = String(q);
-        el.style.transform = `translateY(${(1 - q) * 28}px)`;
+        el.style.transform = `translateY(${(1 - q) * 48}px)`;
         el.inert = q < 0.5;
       });
     };
@@ -210,8 +208,6 @@ export function BrandHero({ copy }: { copy: HeroCopy }) {
 
         <div className="bh-layer bh-hero-layer">
           <div className="w-full">
-            {/* The surface line the headline lands on. */}
-            <span aria-hidden className="bh-line" />
             <div className="container-site">
               {copy.label ? (
                 <p data-hero="" className="type-label text-label">

@@ -18,6 +18,7 @@ import {
 } from "@/lib/db/schema";
 import { SETTINGS_SCHEMAS, type SettingsKey, type SettingsValue } from "@/lib/settings/schemas";
 import { settings } from "@/lib/db/schema";
+import { subfolderOf } from "@/lib/site/archive-folders";
 
 /**
  * Public, cached reads. Every function is tagged with the same tags the
@@ -185,6 +186,7 @@ export async function getPublishedProjects() {
       summary: projects.summary,
       year: projects.year,
       isFeatured: projects.isFeatured,
+      archiveFolder: projects.archiveFolder,
       coverImageId: projects.coverImageId,
       publishedAt: projects.publishedAt,
       updatedAt: projects.updatedAt,
@@ -206,15 +208,30 @@ export async function getPublishedProjects() {
         eq(categories.isVisible, true),
       ),
     );
-  const [covers, pillars] = await Promise.all([
+  const [covers, pillars, serviceRows] = await Promise.all([
     mediaMap(rows.map((r) => r.coverImageId)),
     primaryPillars(rows.map((r) => r.id)),
+    db
+      .select({ projectId: projectServices.projectId, name: services.name })
+      .from(projectServices)
+      .innerJoin(services, eq(services.id, projectServices.serviceId))
+      .where(
+        inArray(
+          projectServices.projectId,
+          rows.map((r) => r.id),
+        ),
+      ),
   ]);
   return rows
     .filter((row) => pillars.has(row.id))
     .map((row) => ({
       ...row,
       pillarSlug: pillars.get(row.id)!,
+      subfolder: subfolderOf(
+        pillars.get(row.id)!,
+        row.archiveFolder,
+        serviceRows.filter((s) => s.projectId === row.id).map((s) => s.name.en),
+      ),
       cover: row.coverImageId ? (covers.get(row.coverImageId) ?? null) : null,
       categoryIds: links.filter((l) => l.projectId === row.id).map((l) => l.categoryId),
     }));

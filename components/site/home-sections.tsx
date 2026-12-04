@@ -9,6 +9,7 @@ import type { Locale } from "@/lib/i18n/routing";
 import { t, type Localized } from "@/lib/localized";
 import type { PublicCategory, PublicProjectCard, PublicTeamCard } from "@/lib/site/data";
 import { localizeDigits } from "@/lib/site/digits";
+import { ARCHIVE_SUBFOLDERS } from "@/lib/site/archive-folders";
 import { projectPath } from "@/lib/site/paths";
 import { getTranslations } from "next-intl/server";
 import { TeamCard } from "./cards";
@@ -126,6 +127,7 @@ export async function WorkArchiveSection({
     slug: p.slug,
     href: projectPath(p.pillarSlug, p.slug),
     folder: p.pillarSlug,
+    sub: p.subfolder,
     title: t(p.title, locale),
     client: t(p.clientName, locale),
     year: p.year ? localizeDigits(p.year, locale, digits) : null,
@@ -139,7 +141,18 @@ export async function WorkArchiveSection({
   }));
   const folders: ArchiveFolder[] = categories
     .filter((c) => files.some((f) => f.folder === c.slug))
-    .map((c) => ({ slug: c.slug, name: t(c.name, locale), blurb: t(c.tagline, locale), ext: folderExt(c.slug) }));
+    .map((c) => ({
+      slug: c.slug,
+      name: t(c.name, locale),
+      blurb: t(c.tagline, locale),
+      ext: folderExt(c.slug),
+      children: (ARCHIVE_SUBFOLDERS[c.slug] ?? []).map((sub) => ({
+        key: sub.key,
+        name: t(sub.name, locale),
+        blurb: t(sub.blurb, locale),
+        ext: sub.ext,
+      })),
+    }));
   return (
     <Reveal as="section" id="work" className="container-site scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-fib-21 pb-fib-34">

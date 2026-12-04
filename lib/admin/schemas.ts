@@ -56,6 +56,7 @@ export const projectFormSchema = z.object({
   externalUrl: z.union([z.url({ protocol: /^https?$/ }), z.literal("")]).nullable(),
   status: z.enum(PROJECT_STATUSES),
   isFeatured: z.boolean(),
+  archiveFolder: z.string().max(40).nullable(),
   publishedAt: z.string().nullable(),
   categoryIds: z.array(z.uuid()),
   serviceIds: z.array(z.uuid()),

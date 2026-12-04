@@ -9,11 +9,15 @@ import type { Locale } from "@/lib/i18n/routing";
 import type { MediaRef } from "@/lib/site/data";
 import { SiteImage } from "./site-image";
 
-export type ArchiveFolder = { slug: string; name: string; blurb: string; ext: string };
+export type ArchiveSubfolder = { key: string; name: string; blurb: string; ext: string };
+/** A pillar; `children` are its inner folders ("Brand / Visual Identity"). */
+export type ArchiveFolder = { slug: string; name: string; blurb: string; ext: string; children: ArchiveSubfolder[] };
 export type ArchiveFile = {
   slug: string;
   href: string;
+  /** Pillar slug, and the inner folder key when the pillar has inner folders. */
   folder: string;
+  sub: string | null;
   title: string;
   client: string;
   year: string | null;
@@ -23,6 +27,8 @@ export type ArchiveFile = {
 };
 
 type View = "grid" | "list" | "desk";
+
+const locOf = (file: ArchiveFile) => (file.sub ? `${file.folder}/${file.sub}` : file.folder);
 
 /** Phones, tablets and touch screens: folders become chips, one tap opens a project. */
 const COMPACT = "(max-width: 899px), (pointer: coarse)";
@@ -53,26 +59,41 @@ export function WorkArchive({
   const mainRef = useRef<HTMLDivElement>(null);
 
   const folderBySlug = useMemo(() => new Map(folders.map((f) => [f.slug, f])), [folders]);
-  const countIn = useCallback((slug: string) => files.filter((f) => f.folder === slug).length, [files]);
+  /** A location is "all", a pillar ("brand") or an inner folder ("brand/visual-identity"). */
+  const inLoc = useCallback(
+    (file: ArchiveFile, loc: string) =>
+      loc === "all" || file.folder === loc || (file.sub !== null && `${file.folder}/${file.sub}` === loc),
+    [],
+  );
+  const countIn = useCallback((loc: string) => files.filter((f) => inLoc(f, loc)).length, [files, inLoc]);
+  const describe = useCallback(
+    (loc: string) => {
+      const [pillarSlug, subKey] = loc.split("/");
+      const pillar = folderBySlug.get(pillarSlug!);
+      const sub = subKey ? pillar?.children.find((c) => c.key === subKey) : undefined;
+      return { pillar, sub };
+    },
+    [folderBySlug],
+  );
+  const pathName = useCallback(
+    (loc: string) => {
+      const { pillar, sub } = describe(loc);
+      return [pillar?.name, sub?.name].filter(Boolean).join(" / ");
+    },
+    [describe],
+  );
 
   const q = query.trim().toLowerCase();
   const visible = useMemo(
     () =>
       files.filter((file) => {
-        if (!q) return folder === "all" || file.folder === folder;
-        const haystack = [
-          file.title,
-          file.client,
-          file.summary,
-          file.year ?? "",
-          ...file.tags,
-          folderBySlug.get(file.folder)?.name ?? "",
-        ]
+        if (!q) return inLoc(file, folder);
+        const haystack = [file.title, file.client, file.summary, file.year ?? "", ...file.tags, pathName(locOf(file))]
           .join(" ")
           .toLowerCase();
         return haystack.includes(q);
       }),
-    [files, folder, q, folderBySlug],
+    [files, folder, q, inLoc, pathName],
   );
 
   const setFolder = (slug: string) => {
@@ -84,7 +105,8 @@ export function WorkArchive({
       });
     }
     setFolderState(slug);
-    if (selected && slug !== "all" && files.find((f) => f.slug === selected)?.folder !== slug) setSelected(null);
+    const sel = files.find((f) => f.slug === selected);
+    if (sel && !inLoc(sel, slug)) setSelected(null);
   };
 
   const step = (by: -1 | 1) => {
@@ -136,7 +158,9 @@ export function WorkArchive({
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const current = folder === "all" ? null : folderBySlug.get(folder);
+  const here = folder === "all" ? null : describe(folder);
+  /** The folder being shown: an inner folder or a pillar (null at the root). */
+  const current = here ? (here.sub ?? here.pillar ?? null) : null;
   const selectedFile = selected ? files.find((f) => f.slug === selected) : undefined;
   const where = q
     ? t("matching", { query: query.trim() })
@@ -148,7 +172,9 @@ export function WorkArchive({
   const fileName = (file: ArchiveFile, full = false) => (
     <>
       {full ? file.title : file.client || file.title}
-      <span className="text-muted font-normal">.{folderBySlug.get(file.folder)?.ext}</span>
+      <span className="text-muted font-normal">
+        .{describe(locOf(file)).sub?.ext ?? folderBySlug.get(file.folder)?.ext}
+      </span>
     </>
   );
 
@@ -224,7 +250,7 @@ export function WorkArchive({
                 </span>
                 <span className="text-foreground truncate">{fileName(file)}</span>
               </span>
-              <span className="text-muted hidden truncate sm:block">{folderBySlug.get(file.folder)?.name}</span>
+              <span className="text-muted hidden truncate sm:block">{pathName(locOf(file))}</span>
               <span className="text-muted hidden truncate sm:block">{file.client}</span>
               <span className="type-data text-muted">
                 <bdi>{file.year}</bdi>
@@ -236,26 +262,49 @@ export function WorkArchive({
     );
   } else if (view === "desk") {
     body = <DeskArena files={visible} locale={locale} selected={selected} onSelect={setSelected} onOpen={open} />;
-  } else if (folder === "all" && !q) {
-    body = folders.map((f, gi) => {
-      const items = visible.filter((file) => file.folder === f.slug);
+  } else if (!q && (folder === "all" || (here?.pillar && !here.sub && here.pillar.children.length))) {
+    // The root lists every pillar; a pillar with inner folders lists those. Each group opens as a
+    // folder; at the root, a pillar's inner folders show as folder icons.
+    const groups =
+      folder === "all"
+        ? folders.map((f) => ({ loc: f.slug, name: f.name, children: f.children }))
+        : here!.pillar!.children.map((c) => ({ loc: `${here!.pillar!.slug}/${c.key}`, name: c.name, children: [] }));
+    body = groups.map((g, gi) => {
+      const items = visible.filter((file) => inLoc(file, g.loc));
       if (!items.length) return null;
+      const inner = g.children.filter((c) => countIn(`${g.loc}/${c.key}`) > 0);
       return (
-        <section key={f.slug} className={cn(gi > 0 && "mt-fib-21")} aria-label={f.name}>
+        <section key={g.loc} className={cn(gi > 0 && "mt-fib-21")} aria-label={g.name}>
           <button
             type="button"
-            onClick={() => setFolder(f.slug)}
+            onClick={() => setFolder(g.loc)}
             className="group border-line text-foreground mb-fib-13 flex w-full items-center gap-3 border-b px-1 pb-2 text-start font-semibold"
           >
             <Icon name="folder" size={20} className="text-accent" />
-            <span>{f.name}</span>
+            <span>{g.name}</span>
             <span className="type-label text-label">{t("files", { count: items.length })}</span>
             <span className="type-label text-label group-hover:text-focus ms-auto inline-flex items-center gap-1 transition-colors">
               {t("openFolder")}
               <Icon name="arrow-right" size={14} />
             </span>
           </button>
-          <div className="archive-grid">{items.map((file, i) => tile(file, gi === 0 && i < 4))}</div>
+          <div className="archive-grid">
+            {inner.length
+              ? inner.map((c) => (
+                  <FolderTile
+                    key={c.key}
+                    name={c.name}
+                    count={t("files", { count: countIn(`${g.loc}/${c.key}`) })}
+                    covers={files
+                      .filter((file) => inLoc(file, `${g.loc}/${c.key}`))
+                      .slice(0, 3)
+                      .map((file) => file.cover)}
+                    locale={locale}
+                    onOpen={() => setFolder(`${g.loc}/${c.key}`)}
+                  />
+                ))
+              : items.map((file, i) => tile(file, gi === 0 && i < 4))}
+          </div>
         </section>
       );
     });
@@ -290,14 +339,33 @@ export function WorkArchive({
           <button type="button" onClick={() => setFolder("all")} className="hover:text-foreground">
             {t("root")}
           </button>
-          {q || current ? (
+          {q ? (
             <>
               <span aria-hidden className="opacity-50">
                 /
               </span>
               <span className="text-foreground truncate font-semibold">
-                {q ? t("searchResults", { query: query.trim() }) : current?.name}
+                {t("searchResults", { query: query.trim() })}
               </span>
+            </>
+          ) : here?.pillar ? (
+            <>
+              <span aria-hidden className="opacity-50">
+                /
+              </span>
+              {here.sub ? (
+                <>
+                  <button type="button" onClick={() => setFolder(here.pillar!.slug)} className="hover:text-foreground">
+                    {here.pillar.name}
+                  </button>
+                  <span aria-hidden className="opacity-50">
+                    /
+                  </span>
+                  <span className="text-foreground truncate font-semibold">{here.sub.name}</span>
+                </>
+              ) : (
+                <span className="text-foreground truncate font-semibold">{here.pillar.name}</span>
+              )}
             </>
           ) : null}
         </nav>
@@ -347,15 +415,30 @@ export function WorkArchive({
             {t("allWork")}
           </SideButton>
           {folders.map((f) => (
-            <SideButton
-              key={f.slug}
-              active={!q && folder === f.slug}
-              onClick={() => setFolder(f.slug)}
-              count={countIn(f.slug)}
-              icon="folder"
-            >
-              {f.name}
-            </SideButton>
+            <div key={f.slug}>
+              <SideButton
+                active={!q && folder === f.slug}
+                onClick={() => setFolder(f.slug)}
+                count={countIn(f.slug)}
+                icon="folder"
+              >
+                {f.name}
+              </SideButton>
+              {f.children
+                .filter((c) => countIn(`${f.slug}/${c.key}`) > 0)
+                .map((c) => (
+                  <SideButton
+                    key={c.key}
+                    nested
+                    active={!q && folder === `${f.slug}/${c.key}`}
+                    onClick={() => setFolder(`${f.slug}/${c.key}`)}
+                    count={countIn(`${f.slug}/${c.key}`)}
+                    icon="folder"
+                  >
+                    {c.name}
+                  </SideButton>
+                ))}
+            </div>
           ))}
         </aside>
 
@@ -378,7 +461,7 @@ export function WorkArchive({
               <div className="p-fib-21">
                 <h3 className="type-h4 text-foreground">{fileName(selectedFile, true)}</h3>
                 <p className="type-label text-label mt-2">
-                  {[folderBySlug.get(selectedFile.folder)?.name, selectedFile.client].filter(Boolean).join(" · ")}
+                  {[pathName(locOf(selectedFile)), selectedFile.client].filter(Boolean).join(" · ")}
                 </p>
                 {selectedFile.summary ? (
                   <p className="text-muted mt-fib-13 line-clamp-6 text-sm leading-relaxed">{selectedFile.summary}</p>
@@ -397,10 +480,10 @@ export function WorkArchive({
                   <dd>
                     <button
                       type="button"
-                      onClick={() => setFolder(selectedFile.folder)}
+                      onClick={() => setFolder(locOf(selectedFile))}
                       className="text-foreground hover:text-focus underline underline-offset-4"
                     >
-                      {folderBySlug.get(selectedFile.folder)?.name}
+                      {pathName(locOf(selectedFile))}
                     </button>
                   </dd>
                   {selectedFile.year ? (
@@ -427,7 +510,7 @@ export function WorkArchive({
               <h3 className="type-h4 text-foreground">{current ? current.name : t("allWork")}</h3>
               <p className="text-muted max-w-[26ch] text-sm">{current ? current.blurb : t("allWorkBlurb")}</p>
               <p className="type-label text-label mt-2">
-                {t("files", { count: current ? countIn(current.slug) : files.length })} · {t("selectHint")}
+                {t("files", { count: countIn(folder) })} · {t("selectHint")}
               </p>
             </div>
           )}
@@ -441,6 +524,45 @@ export function WorkArchive({
         <span className="archive-hint-touch">{t("hintTouch")}</span>
       </div>
     </div>
+  );
+}
+
+/** An inner folder drawn as a folder, with up to three of its covers peeking out. */
+function FolderTile({
+  name,
+  count,
+  covers,
+  locale,
+  onOpen,
+}: {
+  name: string;
+  count: string;
+  covers: (MediaRef | null)[];
+  locale: Locale;
+  onOpen: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group hover:bg-foreground/5 focus-visible:outline-focus flex min-w-0 flex-col gap-2 border border-transparent p-2 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <span className="archive-folder">
+        <span aria-hidden className="archive-folder__back" />
+        {covers.map((cover, i) =>
+          cover ? (
+            <span key={cover.id} className="archive-folder__paper" style={{ ["--i" as string]: i }}>
+              <SiteImage image={cover} locale={locale} decorative sizes="140px" />
+            </span>
+          ) : null,
+        )}
+        <span aria-hidden className="archive-folder__front">
+          <Icon name="folder" size={18} />
+        </span>
+      </span>
+      <span className="text-foreground truncate text-sm font-semibold">{name}</span>
+      <span className="type-label text-label -mt-1">{count}</span>
+    </button>
   );
 }
 
@@ -473,8 +595,10 @@ function SideButton({
   onClick,
   count,
   icon,
+  nested,
   children,
 }: {
+  nested?: boolean;
   active: boolean;
   onClick: () => void;
   count: number;
@@ -488,6 +612,7 @@ function SideButton({
       onClick={onClick}
       className={cn(
         "archive-sidebtn flex w-full items-center gap-3 px-2 py-2 text-start text-sm transition-colors duration-(--duration-ui)",
+        nested && "ps-8",
         active ? "bg-accent/15 text-foreground" : "text-foreground/80 hover:bg-foreground/5",
       )}
     >

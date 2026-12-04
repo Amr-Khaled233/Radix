@@ -28,6 +28,7 @@ import type { projects } from "@/lib/db/schema";
 import type { Locale } from "@/lib/i18n/routing";
 import { completeness, t as localized, type Localized } from "@/lib/localized";
 import type { MediaItem } from "@/lib/media/types";
+import { ARCHIVE_SUBFOLDERS } from "@/lib/site/archive-folders";
 import { projectPath } from "@/lib/site/paths";
 import { deleteProject, duplicateProject, updateProject } from "../actions";
 
@@ -70,6 +71,7 @@ export function ProjectForm({ project, initial, media, options, permissions }: P
       externalUrl: project.externalUrl ?? "",
       status: project.status,
       isFeatured: project.isFeatured,
+      archiveFolder: project.archiveFolder,
       publishedAt: project.publishedAt,
       seoTitle: project.seoTitle,
       seoDescription: project.seoDescription,
@@ -90,6 +92,9 @@ export function ProjectForm({ project, initial, media, options, permissions }: P
   // Public URL: under the first selected pillar in display order.
   const livePillar = options.categories.find((c) => initial.categoryIds.includes(c.id));
   const livePath = livePillar ? projectPath(livePillar.slug, project.slug) : "/services";
+  // Inner folders of the first selected pillar (home archive).
+  const archivePillar = options.categories.find((c) => selectedCategories.includes(c.id));
+  const archiveFolders = archivePillar ? (ARCHIVE_SUBFOLDERS[archivePillar.slug] ?? []) : [];
   const availableServices = useMemo(
     () => options.services.filter((s) => selectedCategories.includes(s.categoryId)),
     [options.services, selectedCategories],
@@ -430,6 +435,35 @@ export function ProjectForm({ project, initial, media, options, permissions }: P
                 </label>
               ))}
             </fieldset>
+            {archiveFolders.length ? (
+              <Controller
+                control={control}
+                name="archiveFolder"
+                render={({ field }) => (
+                  <div className="space-y-1">
+                    <span className="text-foreground block text-sm font-semibold">{t("projects.archiveFolder")}</span>
+                    <Select
+                      value={field.value ?? "auto"}
+                      onValueChange={(v) => field.onChange(v === "auto" ? null : v)}
+                      disabled={field.disabled}
+                    >
+                      <SelectTrigger aria-label={t("projects.archiveFolder")}>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="auto">{t("projects.archiveFolderAuto")}</SelectItem>
+                        {archiveFolders.map((f) => (
+                          <SelectItem key={f.key} value={f.key}>
+                            {localized(archivePillar!.name, locale)} / {localized(f.name, locale)}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-muted text-xs">{t("projects.archiveFolderHint")}</p>
+                  </div>
+                )}
+              />
+            ) : null}
             <fieldset className="space-y-2">
               <legend className="text-foreground text-sm font-semibold">{t("projects.servicesField")}</legend>
               {availableServices.length ? (

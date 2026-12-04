@@ -12,9 +12,12 @@ const top = <T>(rows: T[], n = 10) => rows.slice(0, n);
  * Everything the analytics page shows for the last `days` days. Visitors are counted per day
  * (the visitor id changes daily), so "visitors" is the sum of daily unique visitors.
  */
-export async function analyticsReport(days: Range) {
+export async function analyticsReport(days: Range, project?: string | null) {
   const since = new Date(Date.now() - days * 86_400_000);
-  const inRange = gte(e.createdAt, since);
+  // With a project chosen, every figure is about that case study: its views, the clicks made on
+  // it, the visitors who opened it and where they came from and went next.
+  const scope = project ? eq(e.projectSlug, project) : undefined;
+  const inRange = and(gte(e.createdAt, since), scope);
   const views = and(inRange, eq(e.type, "pageview"));
 
   const [
@@ -101,8 +104,20 @@ export async function analyticsReport(days: Range) {
       .from(e)
       .where(and(inRange, isNotNull(e.locale)))
       .groupBy(e.locale),
-    // Where visitors go next: consecutive page views in the same session.
-    db.execute<{ from: string; to: string; moves: number }>(sql`
+    // Where visitors go next: consecutive page views in the same session. For a project, the page
+    // before it ("from") and the page after it ("to").
+    project
+      ? db.execute<{ from: string; to: string; moves: number }>(sql`
+      select coalesce(prev, '(entry)') as "from", coalesce(next, '(left the site)') as "to", count(*)::int as moves from (
+        select ${e.projectSlug} as slug,
+               lag(${e.path}) over (partition by ${e.sessionId} order by ${e.createdAt}) as prev,
+               lead(${e.path}) over (partition by ${e.sessionId} order by ${e.createdAt}) as next
+        from ${e}
+        where ${e.type} = 'pageview' and ${e.createdAt} >= ${since}
+      ) steps
+      where slug = ${project}
+      group by 1, 2 order by 3 desc limit 12`)
+      : db.execute<{ from: string; to: string; moves: number }>(sql`
       select "from", "to", count(*)::int as moves from (
         select ${e.path} as "to",
                lag(${e.path}) over (partition by ${e.sessionId} order by ${e.createdAt}) as "from"
@@ -127,6 +142,7 @@ export async function analyticsReport(days: Range) {
 
   return {
     days,
+    project: project ?? null,
     totals: {
       visitors: visitors?.value ?? 0,
       sessions: sessions?.value ?? 0,
@@ -179,4 +195,16 @@ export async function analyticsSummary() {
       .limit(1),
   ]);
   return { visitors: visitors?.value ?? 0, views: pageViews?.value ?? 0, topProject: topProject ?? null };
+}
+
+/** Projects that have views in the period, for the project filter. */
+export async function viewedProjects(days: Range) {
+  const since = new Date(Date.now() - days * 86_400_000);
+  return db
+    .select({ slug: e.projectSlug, title: projects.title, views: count() })
+    .from(e)
+    .innerJoin(projects, eq(projects.slug, e.projectSlug))
+    .where(and(gte(e.createdAt, since), eq(e.type, "pageview")))
+    .groupBy(e.projectSlug, projects.title)
+    .orderBy(desc(count()));
 }

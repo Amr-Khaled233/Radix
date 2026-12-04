@@ -426,7 +426,10 @@
       "restore": "Restore as draft",
       "deleteArchivedOnly": "Archive a project before deleting it permanently.",
       "editorDraftOnly": "As an editor you can edit drafts. Publishing, featuring and deleting are done by admins.",
-      "editorLocked": "This project is {status}. Only admins can edit it."
+      "editorLocked": "This project is {status}. Only admins can edit it.",
+      "archiveFolder": "Archive folder",
+      "archiveFolderAuto": "Automatic",
+      "archiveFolderHint": "The folder inside the pillar on the home page archive. Automatic: Sites & Systems uses Systems when the project has a systems service, otherwise Websites; Brand uses Visual Identity."
     },
     "team": {
       "label": "People",
@@ -750,7 +753,7 @@
       "viewsShort": "views",
       "visitorsShort": "visitors",
       "topProjects": "Most viewed projects",
-      "topProjectsHint": "Case-study pages opened, and how many visits included them.",
+      "topProjectsHint": "Case-study pages opened, and how many visits included them. Click one to see it on its own.",
       "topClicks": "Most clicked buttons and links",
       "topClicksHint": "What visitors press, and where it leads.",
       "topPages": "Most viewed pages",
@@ -783,7 +786,13 @@
         "visits": "Visits"
       },
       "none": "Nothing yet.",
-      "privacy": "Privacy: no cookies and no raw IP addresses are stored. A visitor is an anonymous code that changes every day, so nobody can be followed across days. Visitors with Do Not Track or Global Privacy Control are not counted, nor are bots or dashboard pages. Data older than 13 months is deleted automatically."
+      "privacy": "Privacy: no cookies and no raw IP addresses are stored. A visitor is an anonymous code that changes every day, so nobody can be followed across days. Visitors with Do Not Track or Global Privacy Control are not counted, nor are bots or dashboard pages. Data older than 13 months is deleted automatically.",
+      "projectFilter": "Project",
+      "allProjects": "All projects",
+      "projectScope": "Showing only “{title}”: its views, the clicks made on it, and where its visitors came from and went next.",
+      "clearProject": "Show all projects",
+      "projectFlows": "Before and after this project",
+      "projectFlowsHint": "The page visitors were on before opening it, and where they went next."
     }
   },
   "site": {
