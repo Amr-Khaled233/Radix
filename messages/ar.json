@@ -910,6 +910,7 @@
       "allWork": "كل الأعمال",
       "allWorkBlurb": "كل مشروع نفّذناه، مرتّب في ركائزنا الأربع.",
       "folders": "المجلدات",
+      "folderCount": "{count, plural, one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}",
       "files": "{count, plural, =0 {لا مشاريع} one {مشروع واحد} two {مشروعان} few {# مشاريع} many {# مشروعًا} other {# مشروع}}",
       "back": "رجوع",
       "forward": "تقدّم",

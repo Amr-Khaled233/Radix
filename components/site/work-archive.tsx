@@ -263,51 +263,40 @@ export function WorkArchive({
   } else if (view === "desk") {
     body = <DeskArena files={visible} locale={locale} selected={selected} onSelect={setSelected} onOpen={open} />;
   } else if (!q && (folder === "all" || (here?.pillar && !here.sub && here.pillar.children.length))) {
-    // The root lists every pillar; a pillar with inner folders lists those. Each group opens as a
-    // folder; at the root, a pillar's inner folders show as folder icons.
-    const groups =
+    // Folders inside folders: the root shows each pillar as an open folder with its inner folders
+    // inside it; a pillar shows its inner folders with their covers spread inside. Files live in
+    // the innermost folder (or straight in a pillar that has no inner folders).
+    const tiles =
       folder === "all"
-        ? folders.map((f) => ({ loc: f.slug, name: f.name, children: f.children }))
-        : here!.pillar!.children.map((c) => ({ loc: `${here!.pillar!.slug}/${c.key}`, name: c.name, children: [] }));
-    body = groups.map((g, gi) => {
-      const items = visible.filter((file) => inLoc(file, g.loc));
-      if (!items.length) return null;
-      const inner = g.children.filter((c) => countIn(`${g.loc}/${c.key}`) > 0);
-      return (
-        <section key={g.loc} className={cn(gi > 0 && "mt-fib-21")} aria-label={g.name}>
-          <button
-            type="button"
-            onClick={() => setFolder(g.loc)}
-            className="group border-line text-foreground mb-fib-13 flex w-full items-center gap-3 border-b px-1 pb-2 text-start font-semibold"
-          >
-            <Icon name="folder" size={20} className="text-accent" />
-            <span>{g.name}</span>
-            <span className="type-label text-label">{t("files", { count: items.length })}</span>
-            <span className="type-label text-label group-hover:text-focus ms-auto inline-flex items-center gap-1 transition-colors">
-              {t("openFolder")}
-              <Icon name="arrow-right" size={14} />
-            </span>
-          </button>
-          <div className="archive-grid">
-            {inner.length
-              ? inner.map((c) => (
-                  <FolderTile
-                    key={c.key}
-                    name={c.name}
-                    count={t("files", { count: countIn(`${g.loc}/${c.key}`) })}
-                    covers={files
-                      .filter((file) => inLoc(file, `${g.loc}/${c.key}`))
-                      .slice(0, 3)
-                      .map((file) => file.cover)}
-                    locale={locale}
-                    onOpen={() => setFolder(`${g.loc}/${c.key}`)}
-                  />
-                ))
-              : items.map((file, i) => tile(file, gi === 0 && i < 4))}
-          </div>
-        </section>
-      );
-    });
+        ? folders.map((f) => ({
+            loc: f.slug,
+            name: f.name,
+            subs: f.children.filter((c) => countIn(`${f.slug}/${c.key}`) > 0).map((c) => c.name),
+          }))
+        : here!.pillar!.children.map((c) => ({ loc: `${here!.pillar!.slug}/${c.key}`, name: c.name, subs: [] }));
+    body = (
+      <div className="archive-grid archive-grid--folders">
+        {tiles.map((g) => {
+          const items = files.filter((file) => inLoc(file, g.loc));
+          if (!items.length) return null;
+          return (
+            <FolderTile
+              key={g.loc}
+              name={g.name}
+              count={
+                g.subs.length
+                  ? `${t("folderCount", { count: g.subs.length })} · ${t("files", { count: items.length })}`
+                  : t("files", { count: items.length })
+              }
+              subs={g.subs}
+              covers={items.slice(0, 3).map((file) => file.cover)}
+              locale={locale}
+              onOpen={() => setFolder(g.loc)}
+            />
+          );
+        })}
+      </div>
+    );
   } else {
     body = <div className="archive-grid">{visible.map((file) => tile(file))}</div>;
   }
@@ -527,16 +516,21 @@ export function WorkArchive({
   );
 }
 
-/** An inner folder drawn as a folder, with up to three of its covers peeking out. */
+/**
+ * A folder drawn open. With `subs` it holds the inner folders (each labelled); otherwise up to
+ * three of its covers sit spread inside it, fully visible.
+ */
 function FolderTile({
   name,
   count,
+  subs,
   covers,
   locale,
   onOpen,
 }: {
   name: string;
   count: string;
+  subs: string[];
   covers: (MediaRef | null)[];
   locale: Locale;
   onOpen: () => void;
@@ -550,17 +544,26 @@ function FolderTile({
     >
       <span className="archive-folder">
         <span aria-hidden className="archive-folder__back" />
-        {/* Centred fan: --i runs 0, 1, 2 for three covers; 1 alone; 0.5, 1.5 for two. */}
-        {papers.map((cover, i) =>
-          cover ? (
+        {subs.length ? (
+          <span aria-hidden className="archive-folder__subs">
+            {subs.map((sub) => (
+              <span key={sub} className="archive-folder__sub">
+                <span className="archive-folder__glyph" />
+                <span className="archive-folder__subname">{sub}</span>
+              </span>
+            ))}
+          </span>
+        ) : (
+          // Centred fan: --i runs 0, 1, 2 for three covers; 1 alone; 0.5, 1.5 for two.
+          papers.map((cover, i) => (
             <span
               key={cover.id}
               className="archive-folder__paper"
               style={{ ["--i" as string]: i - (papers.length - 1) / 2 + 1 }}
             >
-              <SiteImage image={cover} locale={locale} decorative sizes="140px" />
+              <SiteImage image={cover} locale={locale} decorative sizes="160px" />
             </span>
-          ) : null,
+          ))
         )}
       </span>
       <span className="text-foreground truncate text-sm font-semibold">{name}</span>

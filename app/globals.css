@@ -583,6 +583,10 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 13px;
 }
+.archive-grid--folders {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 21px;
+}
 .archive-hint-touch {
   display: none;
 }
@@ -621,6 +625,62 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
   border: 2px solid var(--surface);
   transform: translateX(calc((var(--i) - 1) * 58%)) rotate(calc((var(--i) - 1) * 6deg));
   transition: transform var(--duration-hover) var(--ease-brand);
+}
+.archive-folder__subs {
+  position: absolute;
+  inset: 21% 7% 8%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  gap: 10px 8px;
+}
+.archive-folder__sub {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+/* A small folder: body plus tab, outline only, so the parent folder stays one surface. */
+.archive-folder__glyph {
+  position: relative;
+  display: block;
+  width: 58%;
+  aspect-ratio: 4 / 3;
+  margin-top: 10%;
+  border: 1px solid var(--accent);
+  background-color: var(--surface);
+  transition: transform var(--duration-hover) var(--ease-brand);
+}
+.archive-folder__glyph::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  inset-inline-start: -1px;
+  width: 42%;
+  height: 18%;
+  border: 1px solid var(--accent);
+  border-bottom: 0;
+  background-color: var(--surface);
+}
+.group:hover .archive-folder__glyph {
+  transform: translateY(-6%);
+}
+.archive-folder__subname {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .archive-folder__glyph {
+    transform: none;
+  }
 }
 .archive-folder__paper:nth-child(3) {
   z-index: 2;
@@ -703,6 +763,9 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
   .archive-grid {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 8px;
+  }
+  .archive-grid--folders {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
 }
 

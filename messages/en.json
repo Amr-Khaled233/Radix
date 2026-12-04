@@ -910,6 +910,7 @@
       "allWork": "All work",
       "allWorkBlurb": "Every project we’ve shipped, sorted into our four pillars.",
       "folders": "Folders",
+      "folderCount": "{count, plural, one {# folder} other {# folders}}",
       "files": "{count, plural, =0 {No projects} one {# project} other {# projects}}",
       "back": "Back",
       "forward": "Forward",
