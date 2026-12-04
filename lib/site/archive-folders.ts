@@ -26,7 +26,7 @@ export const ARCHIVE_SUBFOLDERS: Record<string, ArchiveSubfolder[]> = {
     ),
     f(
       "rebranding",
-      "Rebranding",
+      "Rebrand",
       "إعادة الهوية",
       "rebrand",
       "New directions for brands people already know.",
