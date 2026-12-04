@@ -10,7 +10,9 @@ import { t, type Localized } from "@/lib/localized";
 import type { PublicCategory, PublicProjectCard, PublicTeamCard } from "@/lib/site/data";
 import { localizeDigits } from "@/lib/site/digits";
 import { projectPath } from "@/lib/site/paths";
-import { ProjectCard, TeamCard } from "./cards";
+import { getTranslations } from "next-intl/server";
+import { TeamCard } from "./cards";
+import { WorkArchive, type ArchiveFile, type ArchiveFolder } from "./work-archive";
 import { CtaLink, SectionHeading } from "./ui";
 
 type Digits = "western" | "arabic-indic";
@@ -126,38 +128,57 @@ export function PositioningSection({
   );
 }
 
-export function FeaturedWorkSection({
+/** File extension shown after a project name in the archive, per pillar ("GENZ.brand"). */
+function folderExt(slug: string) {
+  return slug.split("-")[0] || "project";
+}
+
+/** Our work: every published project, shown as a file explorer with one folder per pillar. */
+export async function WorkArchiveSection({
   copy,
   projects,
-  categoryNames,
+  categories,
   locale,
   digits,
 }: {
   copy: { label: Localized; heading: Localized };
   projects: PublicProjectCard[];
-  categoryNames: Map<string, string>;
+  categories: PublicCategory[];
   locale: Locale;
   digits: Digits;
 }) {
   if (!projects.length) return null;
+  const tA = await getTranslations("site.archive");
+  const names = new Map(categories.map((c) => [c.id, t(c.name, locale)]));
+  const files: ArchiveFile[] = projects.map((p) => ({
+    slug: p.slug,
+    href: projectPath(p.pillarSlug, p.slug),
+    folder: p.pillarSlug,
+    title: t(p.title, locale),
+    client: t(p.clientName, locale),
+    year: p.year ? localizeDigits(p.year, locale, digits) : null,
+    summary: t(p.summary, locale),
+    // Disciplines other than the project's own folder.
+    tags: p.categoryIds
+      .filter((id) => categories.find((c) => c.id === id)?.slug !== p.pillarSlug)
+      .map((id) => names.get(id))
+      .filter((n): n is string => Boolean(n)),
+    cover: p.cover,
+  }));
+  const folders: ArchiveFolder[] = categories
+    .filter((c) => files.some((f) => f.folder === c.slug))
+    .map((c) => ({ slug: c.slug, name: t(c.name, locale), blurb: t(c.tagline, locale), ext: folderExt(c.slug) }));
   return (
-    <Reveal as="section" className="container-site">
+    <Reveal as="section" id="work" className="container-site scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-fib-21 pb-fib-34">
-        <SectionHeading label={t(copy.label, locale)} heading={t(copy.heading, locale) || undefined} />
+        <SectionHeading
+          label={t(copy.label, locale) || tA("label")}
+          heading={t(copy.heading, locale) || tA("heading")}
+        />
+        <p className="type-body text-muted reveal-rise max-w-md">{tA("lede")}</p>
       </div>
-      <div className="dim-scope reveal-settle grid gap-fib-34 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            href={projectPath(project.pillarSlug, project.slug)}
-            locale={locale}
-            digits={digits}
-            categoryNames={project.categoryIds
-              .map((id) => categoryNames.get(id))
-              .filter((n): n is string => Boolean(n))}
-          />
-        ))}
+      <div className="reveal-settle">
+        <WorkArchive folders={folders} files={files} locale={locale} />
       </div>
     </Reveal>
   );

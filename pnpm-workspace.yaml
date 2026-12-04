@@ -9,3 +9,6 @@ allowBuilds:
 overrides:
   # GHSA-mrhx-c7xc-m3w5: @vercel/cli-config pins zod 4.1.11
   "@vercel/cli-config>zod": ^4.6.7
+  # Transitive advisories: cross-spawn (via @vercel/blob → @vercel/oidc), ws (via @tiptap/html → happy-dom)
+  cross-spawn: ^7.1.0
+  ws: ^8.23.0

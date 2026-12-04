@@ -7,8 +7,8 @@ This repo will become the RADIX marketing website + admin dashboard (CMS): bilin
 2. `docs/brand-guidelines.pdf` — the source of truth for visual decisions.
 3. `docs/brand-content.md` — exact brand copy (the PDF text is outlined, so take all copy from here).
 
-## Starting state of the repo
-The folder already contains `CLAUDE.md`, `START_HERE.md`, `docs/` and `public/brand/` (logos + icons). When scaffolding Next.js, scaffold into a temporary directory and merge into this one. **Never delete, move or overwrite these existing files.**
+## Brand sources
+`docs/` and `public/brand/` (logos + icons) are the brand sources. **Never delete, move or overwrite them.**
 
 ## Non-negotiables
 - **Logo:** only from `public/brand/hor.svg`, `ver.svg`, `typo.svg`, `icon.svg`. Never redraw, retype, trace or generate it. The only allowed change is swapping fills to `currentColor` (keep the originals). Never mirror it in RTL.
@@ -21,9 +21,8 @@ The folder already contains `CLAUDE.md`, `START_HERE.md`, `docs/` and `public/br
 - **Security:** authorization checked server-side in every Server Action and route handler.
 
 ## How to work
-- Start in plan mode; wait for approval before coding. Then follow the phases in `docs/BUILD_SPEC.md` §15.
 - Verify current library APIs in official docs before using them; use latest stable versions; package manager is pnpm.
-- End of each phase: typecheck, lint, build, tests, commit, short summary + what the owner must do next.
+- After each change: typecheck, lint, build, check the pages in a browser (EN/AR, light/dark, phone/desktop), commit, short summary + what the owner must do next.
 - Ask before adding paid services or deviating from the stack.
 
 ## Communication

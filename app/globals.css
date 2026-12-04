@@ -367,10 +367,9 @@
   animation: settle 300ms var(--ease-brand) calc(800ms + var(--stagger, 0ms)) both;
 }
 
-/* Hover: the surface lifts off its foundation. A hard, square offset in the accent colour
-   (a shifted plane — no blur, no glow) marks what is under the pointer. */
-/* A card is one framed panel: image and text lift together. While one is under the pointer,
-   the others in the same group step back (fade). */
+/* Hover: the surface lifts off its foundation. A card is one framed panel (image and text lift
+   together) and the others in its group step back; buttons take a hard, square accent offset
+   (a shifted plane — no blur, no glow). */
 .frame-card,
 .lift-button {
   transition:
@@ -383,9 +382,7 @@
     filter var(--duration-hover) var(--ease-brand),
     color var(--duration-hover) var(--ease-brand);
 }
-/* The card is visible before any hover: a lavender-tinted panel with its own edge that holds the
-   image and the text together. */
-/* The violet edge is the frame itself, all the way round, visible before any hover. */
+/* Visible before any hover: a lavender-tinted panel whose violet edge is the frame itself. */
 .frame-card {
   border: 3px solid var(--accent);
   background-color: var(--card);
@@ -552,4 +549,216 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+}
+
+/* ------------------------------------------------------------------------
+ * 9. Home work archive (components/site/work-archive.tsx): a file explorer.
+ *    Desktop: folders · files · preview. Below 900 px or on touch screens the
+ *    folders become a scrolling row, the preview and desk view are hidden and
+ *    one tap opens a project.
+ * --------------------------------------------------------------------- */
+.archive-body {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 290px;
+  height: clamp(540px, 72vh, 760px);
+}
+.archive-side {
+  border-inline-end: 1px solid var(--line);
+  padding: 13px 8px;
+  overflow: auto;
+}
+.archive-main {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.archive-main--desk {
+  overflow: hidden;
+}
+.archive-preview {
+  border-inline-start: 1px solid var(--line);
+  overflow: auto;
+}
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 13px;
+}
+.archive-hint-touch {
+  display: none;
+}
+.archive-arena {
+  position: relative;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 21px 21px;
+}
+.archive-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  box-shadow: 0 0 0 0 var(--accent);
+  transition: box-shadow var(--duration-ui) var(--ease-brand);
+}
+.archive-card[data-drag] {
+  cursor: grabbing;
+  box-shadow: 6px 6px 0 0 var(--accent);
+}
+.archive-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .archive-body {
+    grid-template-columns: 190px minmax(0, 1fr) 250px;
+  }
+}
+@media (max-width: 899px), (pointer: coarse) {
+  .archive-body {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .archive-side {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 12px;
+    scrollbar-width: none;
+  }
+  .archive-side::-webkit-scrollbar {
+    display: none;
+  }
+  .archive-sidehd,
+  .archive-preview,
+  .archive-desk-btn,
+  .archive-navbtns,
+  .archive-hint-desktop {
+    display: none;
+  }
+  .archive-hint-touch {
+    display: inline;
+  }
+  .archive-sidebtn {
+    width: auto;
+    flex: none;
+    white-space: nowrap;
+    border: 1px solid var(--line);
+  }
+  .archive-main {
+    overflow: visible;
+  }
+  .archive-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * 10. Home intro (components/site/home-intro.tsx). Shown only when the
+ *     inline script in app/[locale]/page.tsx sets html[data-intro="play"]:
+ *     first visit of the session, motion allowed, JavaScript on. Section
+ *     reveals wait under it and start as it lifts.
+ * --------------------------------------------------------------------- */
+.intro {
+  display: none;
+}
+html[data-intro="play"] .intro {
+  display: block;
+}
+html[data-intro="play"] [data-revealed] :is(.reveal-surface, .reveal-rise, .reveal-lift, .reveal-core, .reveal-settle) {
+  animation-play-state: paused;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  color: var(--palette-ivory);
+  /* Failsafe: never stays up if the script stops. */
+  animation: intro-failsafe 1ms linear 12s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+.intro-half {
+  position: absolute;
+  inset-inline: 0;
+  height: 50.5%;
+  background-color: var(--palette-aubergine);
+}
+.intro-half--top {
+  top: 0;
+}
+.intro-half--bottom {
+  bottom: 0;
+}
+.intro-line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--palette-violet);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+[dir="rtl"] .intro-line {
+  transform-origin: right center;
+}
+.intro-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--gutter);
+}
+.intro-stage > * {
+  grid-area: 1 / 1;
+}
+.intro-logo {
+  width: min(78vw, 560px);
+  height: auto;
+  overflow: visible;
+}
+.intro-logo path {
+  transform-box: view-box;
+  opacity: 0;
+}
+.intro-who {
+  width: min(100%, var(--max-content));
+  text-align: start;
+}
+.intro-who [data-part] {
+  opacity: 0;
+}
+.intro-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.intro-mask > span {
+  display: block;
+}
+.intro-skip {
+  position: absolute;
+  inset-inline-end: var(--gutter);
+  bottom: 24px;
+  z-index: 1;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid color-mix(in srgb, var(--palette-ivory) 30%, var(--palette-aubergine));
+  color: var(--palette-ivory);
+}
+.intro-skip:hover {
+  border-color: var(--palette-ivory);
+}
+.intro-skip:focus-visible {
+  outline: 2px solid var(--palette-lavender);
+  outline-offset: 2px;
 }

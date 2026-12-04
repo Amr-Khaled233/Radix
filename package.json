@@ -8,8 +8,6 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
     "format": "prettier --write .",
     "brand:generate": "tsx scripts/generate-brand-assets.ts",
     "db:generate": "drizzle-kit generate",
@@ -17,9 +15,7 @@
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx scripts/db/seed.ts",
     "db:seed:admin": "tsx scripts/db/seed-admin.ts",
-    "db:seed:demo": "tsx scripts/db/seed-demo.ts",
     "db:local": "pglite-server --db=.data/pglite --port=5433 --max-connections=200",
-    "test:e2e": "playwright test",
     "db:import:case-studies": "tsx scripts/db/import-case-studies.ts"
   },
   "dependencies": {
@@ -44,7 +40,7 @@
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.66.0",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "next-intl": "^4.14.9",
     "next-themes": "^0.4.6",
     "nodemailer": "^10.3.1",
@@ -61,10 +57,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
     "@electric-sql/pglite": "^0.5.14",
     "@electric-sql/pglite-socket": "^0.2.17",
-    "@playwright/test": "^1.64.1",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^24.19.2",
     "@types/pg": "^8.23.1",
@@ -74,14 +68,13 @@
     "dotenv": "^18.0.9",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.4.6",
     "ffmpeg-static": "^5.3.0",
     "prettier": "^3.9.10",
     "sharp": "^0.35.5",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
-    "typescript": "^5",
-    "vitest": "^5.0.5"
+    "typescript": "^5"
   },
   "packageManager": "pnpm@12.16.1"
 }

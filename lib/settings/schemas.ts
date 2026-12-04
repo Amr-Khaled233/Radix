@@ -30,9 +30,9 @@ export const seoSchema = z.object({
 
 export const HOME_SECTIONS = [
   "hero",
+  "featuredWork",
   "pillars",
   "positioning",
-  "featuredWork",
   "process",
   "teamPreview",
   "closingCta",

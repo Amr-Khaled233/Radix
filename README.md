@@ -16,7 +16,6 @@ pnpm db:local                     # terminal 1: embedded Postgres (PGlite) on po
 pnpm db:migrate                   # terminal 2
 pnpm db:seed                      # brand content: categories, services, page copy, settings
 pnpm db:seed:admin                # first super admin, from SEED_SUPER_ADMIN_* in .env.local
-pnpm db:seed:demo                 # optional: fake "Sample project" drafts for the dashboard
 pnpm dev                          # http://localhost:3000 — dashboard at /admin
 ```
 
@@ -38,10 +37,6 @@ In development, emails (invites, password resets) are printed to the terminal in
 | --- | --- |
 | `pnpm dev` / `pnpm build` / `pnpm start` | Next.js |
 | `pnpm typecheck` · `pnpm lint` · `pnpm format` | Checks |
-| `pnpm test` | Unit tests (Vitest) |
-| `pnpm test:e2e` | End-to-end tests (Playwright). Starts its own in-memory database and production build on port 3999. First run: `pnpm exec playwright install chromium` |
-| `node scripts/e2e/screenshots.mjs http://localhost:3000` | Review screenshots of every page (EN/AR × light/dark × mobile/desktop) into `.data/screenshots` |
-| `node scripts/qa/security.mjs` · `node scripts/qa/responsive.mjs` | Black-box security checks (headers, auth on every endpoint, open redirect, path traversal, rate limits) and horizontal-overflow checks at 320–1920 px. Run against the e2e server: `node scripts/e2e/server.mjs` in another terminal |
 | `pnpm db:generate` | New migration after a schema change in `lib/db/schema` |
 | `pnpm db:studio` | Browse the database |
 | `pnpm brand:generate` | Rebuild the logo/icon components from `public/brand` |
@@ -100,7 +95,7 @@ Content changes go live within seconds (tag revalidation); no redeploy is needed
 Each Sites & Systems case study shows a cover (the sign-in screen for a system, the first screen for a website), the write-up, then two full walkthroughs side by side: one recorded on a desktop and one on a phone. A gallery made only of videos gets that layout automatically.
 
 - `content/portfolio/` → **Brand**, published: Mahmoud Hwary's brand identities (with his consent), credited to his team profile (created hidden).
-- `content/sites/` → **Sites & Systems**, published: websites we built, with a desktop and a phone walkthrough video, captioned screenshots and a **Visit the live site** button (recaptured with `node content/sites/capture.mjs`).
+- `content/sites/` → **Sites & Systems**, published: websites we built, with a desktop and a phone walkthrough video, captioned screenshots and a **Visit the live site** button.
 - `content/systems/<slug>/` → **Sites & Systems** and `content/growth/<slug>/` → **Growth**: one folder per project (`project.json`, `capture.json`, `images/`, from the showcase prompts). Drafts by default; `"publish": true` in `project.json` publishes on import, `"captions"` (or `"captionsFromAlt": true`) adds the captions.
 
 To add one: copy its `radix-case-study/` folder to `content/systems/<slug>/` (or `growth/<slug>/`), commit and push; the next deploy imports it.

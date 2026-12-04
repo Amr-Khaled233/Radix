@@ -2,7 +2,7 @@
  * Websites RADIX built and deployed, shown under Sites & Systems with a live
  * link. Text describes only what is visible on each live site (its own copy
  * and features); Arabic is a first draft, flagged "Needs review".
- * The cover and the desktop/phone walkthrough videos come from ./capture.mjs.
+ * The cover and the desktop/phone walkthrough videos are listed in ./capture.json.
  *
  * The stores' walkthroughs show the live storefront, then their dashboard, recorded locally on demo data
  * (ATREES: the local copy holds the live store's public catalogue, read from its product pages).

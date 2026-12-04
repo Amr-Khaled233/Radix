@@ -4,13 +4,14 @@ import { HeroPoster } from "@/components/site/hero/hero-poster";
 import { HeroScroll } from "@/components/site/hero/hero-scroll";
 import {
   ClosingCta,
-  FeaturedWorkSection,
   PillarsSection,
   PositioningSection,
   ProcessSection,
   StandardHero,
   TeamPreviewSection,
+  WorkArchiveSection,
 } from "@/components/site/home-sections";
+import { HomeIntro, INTRO_BOOT } from "@/components/site/home-intro";
 import { JsonLd } from "@/components/site/json-ld";
 import type { Locale } from "@/lib/i18n/routing";
 import { t } from "@/lib/localized";
@@ -44,7 +45,6 @@ export default async function HomePage() {
   ]);
   const digits = localeSettings.arabicDigits;
   const indexed = categories.map((category, i) => ({ ...category, index: i + 1 }));
-  const categoryNames = new Map(categories.map((c) => [c.id, t(c.name, locale)]));
   const config = hero.config;
   const posters = {
     desktop: config.assets.posterDesktop ? hero.media[config.assets.posterDesktop] : null,
@@ -84,10 +84,10 @@ export default async function HomePage() {
     ),
     positioning: <PositioningSection copy={home.positioning} locale={locale} />,
     featuredWork: (
-      <FeaturedWorkSection
+      <WorkArchiveSection
         copy={home.featuredWork}
-        projects={projects.filter((p) => p.isFeatured).slice(0, 6)}
-        categoryNames={categoryNames}
+        projects={projects}
+        categories={categories}
         locale={locale}
         digits={digits}
       />
@@ -109,6 +109,9 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* First visit of the session: the logo intro (decided before paint, see HomeIntro). */}
+      <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT }} />
+      <HomeIntro />
       {/* The standard hero carries the page h1; the scroll hero's h1 is its first beat, so keep one here for structure. */}
       {useScrollHero && visible.some((s) => s.key === "hero") ? (
         <h1 className="sr-only">{`RADIX — ${t(home.hero.headline, locale)}`}</h1>

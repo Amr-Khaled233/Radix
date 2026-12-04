@@ -4,6 +4,7 @@ import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 
 type RevealProps = {
   as?: ElementType;
+  id?: string;
   className?: string;
   children: ReactNode;
 };
@@ -13,7 +14,7 @@ type RevealProps = {
  * Children opt in with .reveal-surface / .reveal-rise / .reveal-core /
  * .reveal-settle (see globals.css). Content stays visible without JS.
  */
-export function Reveal({ as: Tag = "div", className, children }: RevealProps) {
+export function Reveal({ as: Tag = "div", id, className, children }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -33,7 +34,8 @@ export function Reveal({ as: Tag = "div", className, children }: RevealProps) {
   }, []);
 
   return (
-    <Tag ref={ref} data-reveal="" className={className}>
+    // The layout's inline script may mark blocks already in view as revealed before hydration.
+    <Tag ref={ref} id={id} data-reveal="" className={className} suppressHydrationWarning>
       {children}
     </Tag>
   );

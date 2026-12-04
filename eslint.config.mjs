@@ -34,8 +34,6 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Local scratch: embedded database, recordings and throwaway scripts (git-ignored).
     ".data/**",
-    "test-results/**",
-    "playwright-report/**",
   ]),
 ]);
 

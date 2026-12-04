@@ -623,7 +623,7 @@
           "hero": "Hero",
           "pillars": "Pillars",
           "positioning": "Positioning",
-          "featuredWork": "Featured work",
+          "featuredWork": "Our work (archive)",
           "process": "How we work",
           "teamPreview": "Team preview",
           "closingCta": "Closing call to action"
@@ -953,6 +953,48 @@
     "footer": {
       "follow": "Follow"
     },
-    "draft": "Draft"
+    "draft": "Draft",
+    "archive": {
+      "label": "Our work",
+      "heading": "Every project, one click away.",
+      "lede": "Browse it like your own computer: pick a folder, select a project to preview it, then open it for the full case study.",
+      "window": "RADIX — Archive",
+      "root": "Archive",
+      "allWork": "All work",
+      "allWorkBlurb": "Every project we’ve shipped, sorted into our four pillars.",
+      "folders": "Folders",
+      "files": "{count, plural, =0 {No projects} one {# project} other {# projects}}",
+      "back": "Back",
+      "forward": "Forward",
+      "search": "Search projects",
+      "views": "View",
+      "grid": "Grid",
+      "list": "List",
+      "desk": "Desk",
+      "openFolder": "Open folder",
+      "open": "Open project",
+      "name": "Name",
+      "folder": "Folder",
+      "client": "Client",
+      "year": "Year",
+      "empty": "No projects match “{query}”.",
+      "emptyHint": "Try a client name, a pillar, or a word like “store”.",
+      "selectHint": "Select a project to preview it",
+      "status": "{count, plural, =0 {No projects} one {# project} other {# projects}} {where}",
+      "inArchive": "in the archive",
+      "inFolder": "in {name}",
+      "matching": "matching “{query}”",
+      "hintDesktop": "Double-click a project, or press Enter, to open it",
+      "hintDesk": "Drag to throw · double-click to open",
+      "hintTouch": "Tap a project to open it",
+      "searchResults": "Search “{query}”"
+    },
+    "intro": {
+      "label": "Integrated creative & digital solutions",
+      "who": "We are RADIX.",
+      "words": ["Strategy.", "Creativity.", "Technology."],
+      "line": "One foundation for growth.",
+      "skip": "Skip"
+    }
   }
 }

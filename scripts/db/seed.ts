@@ -220,7 +220,7 @@ const home = {
       both("Digital growth & communication", "النموّ الرقمي والتواصل"),
     ],
   },
-  featuredWork: { label: both("Selected work", "أعمال مختارة"), heading: both("", "") },
+  featuredWork: { label: both("Our work", "سابقة أعمالنا"), heading: both("", "") },
   process: { label: both("How we work", "كيف نعمل"), heading: both("", "") },
   teamPreview: { label: both("Team", "الفريق"), heading: both("", "") },
   closingCta: { statement: brandCopy.statement, cta: both("Start a conversation", "ابدأ محادثة") },
@@ -367,6 +367,29 @@ async function reviseExisting(db: ReturnType<typeof scriptDb>["db"]) {
     const name = reviseText(s.name);
     if (name !== s.name) {
       await db.update(services).set({ name }).where(eq(services.id, s.id));
+      revised += 1;
+    }
+  }
+  // The work archive moved up to sit right after the hero. Only an order nobody changed is updated.
+  const [home] = await db.select().from(settings).where(eq(settings.key, "home"));
+  const homeValue = home?.value as
+    { sections?: { key: string; visible: boolean }[]; featuredWork?: { label?: L } } | undefined;
+  if (homeValue?.sections) {
+    const before = ["hero", "pillars", "positioning", "featuredWork", "process", "teamPreview", "closingCta"];
+    let changed = false;
+    if (homeValue.sections.map((s) => s.key).join() === before.join()) {
+      const work = homeValue.sections.find((s) => s.key === "featuredWork")!;
+      const rest = homeValue.sections.filter((s) => s.key !== "featuredWork");
+      homeValue.sections = [rest[0]!, work, ...rest.slice(1)];
+      changed = true;
+    }
+    const label = homeValue.featuredWork?.label;
+    if (label?.en === "Selected work" && label.ar === "أعمال مختارة") {
+      homeValue.featuredWork!.label = { en: "Our work", ar: "سابقة أعمالنا" };
+      changed = true;
+    }
+    if (changed) {
+      await db.update(settings).set({ value: homeValue }).where(eq(settings.key, "home"));
       revised += 1;
     }
   }
