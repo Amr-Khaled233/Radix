@@ -107,6 +107,14 @@ export function WorkArchive({
     setFolderState(slug);
     const sel = files.find((f) => f.slug === selected);
     if (sel && !inLoc(sel, slug)) setSelected(null);
+    // On phones the folder opens in place; bring its top back into view if the visitor had
+    // scrolled down a long grid, so the back bar and the first items are what they see.
+    if (isCompact()) {
+      requestAnimationFrame(() => {
+        const el = mainRef.current;
+        if (el && el.getBoundingClientRect().top < 64) el.scrollIntoView({ block: "start" });
+      });
+    }
   };
 
   const step = (by: -1 | 1) => {
@@ -438,6 +446,31 @@ export function WorkArchive({
           onKeyDown={onMainKey}
           className={cn("archive-main relative", view === "desk" ? "archive-main--desk" : "p-fib-13 sm:p-fib-21")}
         >
+          {q || here ? (
+            // Phones hide the folder tree, so every folder carries its own way back.
+            <div className="archive-backbar border-line bg-surface">
+              <button
+                type="button"
+                onClick={() => (q ? setQuery("") : setFolder(here?.sub && here.pillar ? here.pillar.slug : "all"))}
+                className="text-foreground hover:text-focus inline-flex min-h-11 items-center gap-2 pe-3 text-sm font-semibold"
+              >
+                <Icon name="arrow-right" size={16} className="ltr:-scale-x-100 rtl:scale-x-100" />
+                {t("back")}
+              </button>
+              <span className="text-muted min-w-0 flex-1 truncate text-sm">
+                {q ? t("searchResults", { query: query.trim() }) : current?.name}
+              </span>
+              {here?.sub ? (
+                <button
+                  type="button"
+                  onClick={() => setFolder("all")}
+                  className="type-label text-label hover:text-focus min-h-11 shrink-0 ps-3"
+                >
+                  {t("allWork")}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
           {body}
         </div>
 
