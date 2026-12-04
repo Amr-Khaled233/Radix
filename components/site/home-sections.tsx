@@ -155,14 +155,14 @@ export async function WorkArchiveSection({
     }));
   return (
     <Reveal as="section" id="work" className="container-site scroll-mt-24">
-      <div className="flex flex-wrap items-end justify-between gap-fib-21 pb-fib-34">
+      <div className="pb-fib-34">
         <SectionHeading
           label={t(copy.label, locale) || tA("label")}
           heading={t(copy.heading, locale) || tA("heading")}
         />
-        <p className="type-body text-muted reveal-rise max-w-md">{tA("lede")}</p>
       </div>
-      <div className="reveal-settle">
+      {/* The archive follows its heading almost at once, so the space under the hero never reads empty. */}
+      <div className="reveal-settle" style={{ ["--stagger" as string]: "-650ms" }}>
         <WorkArchive folders={folders} files={files} locale={locale} />
       </div>
     </Reveal>

@@ -109,6 +109,13 @@ export function BrandHero({ copy }: { copy: HeroCopy }) {
 
       hint.style.opacity = String(1 - win(p, T.hint[0], T.hint[1]));
 
+      // A visitor who scrolls before the arrival animation ends takes over: stop it, so no
+      // piece of the logo keeps assembling over what the scroll is showing.
+      if (p > 0 && intro.length) {
+        intro.forEach((a) => a.cancel());
+        intro.length = 0;
+      }
+
       // 1. The logo leaves piece by piece.
       const [a, b] = T.logoOut;
       const span = (b - a) * 0.7;
@@ -154,6 +161,20 @@ export function BrandHero({ copy }: { copy: HeroCopy }) {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(apply);
     };
+    // While pinned, the settled hero is centred in a full-height stage, leaving empty space
+    // under it. Measure that space so the next section can start right below the hero.
+    const stage = section.querySelector<HTMLElement>(".bh-stage")!;
+    const heroBox = section.querySelector<HTMLElement>(".bh-hero-layer .container-site");
+    const measure = () => {
+      if (!heroBox) return;
+      // Keep 89px of the 144px section rhythm between the hero's buttons and the next heading.
+      const gap = stage.getBoundingClientRect().bottom - heroBox.getBoundingClientRect().bottom + 55;
+      section.style.setProperty("--bh-gap", `${Math.max(0, Math.round(gap))}px`);
+    };
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(stage);
+    if (heroBox) sizes.observe(heroBox);
+
     section.dataset.live = "";
     apply();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -166,6 +187,8 @@ export function BrandHero({ copy }: { copy: HeroCopy }) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       reduce.removeEventListener("change", onReduce);
+      sizes.disconnect();
+      section.style.removeProperty("--bh-gap");
       delete section.dataset.live;
     };
   }, []);

@@ -847,6 +847,8 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
 @media (prefers-reduced-motion: no-preference) {
   .js .bh {
     height: 420svh;
+    /* The next section begins right under the settled hero (see brand-hero.tsx). */
+    margin-bottom: calc(-1 * var(--bh-gap, 0px));
   }
   .js .bh-stage {
     position: sticky;
