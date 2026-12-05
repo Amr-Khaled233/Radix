@@ -16,14 +16,15 @@ export type RelatedItem = {
 
 /** Pixels per second the strip drifts by itself. */
 const SPEED = 36;
-/** How long the strip waits after a visitor scrolls, swipes or hovers before drifting again. */
-const RESUME_MS = 2400;
+/** A hand scroll counts as finished once no scroll event has come for this long (momentum included). */
+const SETTLE_MS = 180;
 
 /**
- * Related case studies on one row that drifts sideways on its own, in a loop. It is an ordinary
- * horizontal scroller, so a visitor can swipe or scroll it on any device; the drift pauses while
- * they hover, touch, focus or scroll it and picks up again a moment later. With reduced motion
- * the strip stays still and is scrolled by hand only.
+ * Related case studies on one row that drifts sideways on its own, in a loop. It stops only while
+ * the mouse rests on a project (or a project has keyboard focus) and carries on the moment it
+ * leaves. It is an ordinary horizontal scroller, so it can be swiped left and right freely on a
+ * phone, or scrolled with a trackpad: the drift steps aside while the hand is on it and until the
+ * swipe's momentum has settled. With reduced motion the strip stays still and is scrolled by hand.
  */
 export function RelatedWork({ items, locale, label }: { items: RelatedItem[]; locale: Locale; label: string }) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -37,17 +38,21 @@ export function RelatedWork({ items, locale, label }: { items: RelatedItem[]; lo
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
     let last = 0;
-    let pausedUntil = 0;
-    let held = false;
+    let hovered = false;
+    let focused = false;
+    let touching = false;
+    /** Until when the visitor is considered to be scrolling by hand. */
+    let handUntil = 0;
     // Sub-pixel progress is kept here: browsers round scrollLeft to whole pixels.
     let pos = el.scrollLeft;
 
     const half = () => el.scrollWidth / 2;
+    const byHand = (now: number) => touching || now < handUntil;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       const dt = last ? Math.min(now - last, 64) : 0;
       last = now;
-      if (reduce.matches || held || now < pausedUntil || document.hidden) {
+      if (reduce.matches || hovered || focused || byHand(now) || document.hidden) {
         pos = el.scrollLeft;
         return;
       }
@@ -55,41 +60,60 @@ export function RelatedWork({ items, locale, label }: { items: RelatedItem[]; lo
       if (pos >= half()) pos -= half();
       el.scrollLeft = pos;
     };
-    const pause = () => {
-      pausedUntil = performance.now() + RESUME_MS;
+
+    // Stop on a project, not on the gaps between them; mouse only (touch is handled below).
+    const onOver = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") hovered = Boolean((e.target as Element).closest(".related-card"));
     };
-    const hold = () => {
-      held = true;
+    const onLeave = () => {
+      hovered = false;
     };
-    const release = () => {
-      held = false;
-      pause();
+    const onTouchStart = () => {
+      touching = true;
     };
-    // A hand-scroll past either end wraps around too, so the strip never runs out.
+    const onTouchEnd = () => {
+      touching = false;
+      handUntil = performance.now() + SETTLE_MS;
+    };
+    const onWheel = () => {
+      handUntil = performance.now() + SETTLE_MS;
+    };
     const onScroll = () => {
+      const now = performance.now();
+      // Momentum after a swipe keeps firing scroll events: keep the drift aside until they stop.
+      if (byHand(now)) handUntil = Math.max(handUntil, now + SETTLE_MS);
+      // A hand scroll past either end wraps around too, so the strip never runs out.
       if (el.scrollLeft >= half() + 1) el.scrollLeft -= half();
-      else if (el.scrollLeft <= 0 && (held || pausedUntil > performance.now())) el.scrollLeft += half();
+      else if (el.scrollLeft <= 0 && byHand(now)) el.scrollLeft += half();
+    };
+    const onFocusIn = () => {
+      focused = true;
+    };
+    const onFocusOut = () => {
+      focused = false;
     };
 
-    el.addEventListener("pointerenter", hold);
-    el.addEventListener("pointerleave", release);
-    el.addEventListener("touchstart", hold, { passive: true });
-    el.addEventListener("touchend", release, { passive: true });
-    el.addEventListener("wheel", pause, { passive: true });
-    el.addEventListener("focusin", hold);
-    el.addEventListener("focusout", release);
+    el.addEventListener("pointerover", onOver);
+    el.addEventListener("pointerleave", onLeave);
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchend", onTouchEnd, { passive: true });
+    el.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    el.addEventListener("wheel", onWheel, { passive: true });
     el.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("focusin", onFocusIn);
+    el.addEventListener("focusout", onFocusOut);
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      el.removeEventListener("pointerenter", hold);
-      el.removeEventListener("pointerleave", release);
-      el.removeEventListener("touchstart", hold);
-      el.removeEventListener("touchend", release);
-      el.removeEventListener("wheel", pause);
-      el.removeEventListener("focusin", hold);
-      el.removeEventListener("focusout", release);
+      el.removeEventListener("pointerover", onOver);
+      el.removeEventListener("pointerleave", onLeave);
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("touchcancel", onTouchEnd);
+      el.removeEventListener("wheel", onWheel);
       el.removeEventListener("scroll", onScroll);
+      el.removeEventListener("focusin", onFocusIn);
+      el.removeEventListener("focusout", onFocusOut);
     };
   }, [loop]);
 
