@@ -261,9 +261,17 @@ export function BrandHero({ copy }: { copy: HeroCopy }) {
           </div>
         </div>
 
-        <p aria-hidden className="bh-hint type-label text-label">
-          {tHero("scroll")}
-        </p>
+        {/* Shown from the first frame, under the logo: a line with a square travelling down it,
+            and the word to act on ("Scroll" with a mouse, "Swipe up" on a touch screen). */}
+        <div aria-hidden className="bh-hint">
+          <span className="bh-hint__track">
+            <span className="bh-hint__dot" />
+          </span>
+          <span className="type-label text-label">
+            <span className="bh-hint__desk">{tHero("scroll")}</span>
+            <span className="bh-hint__touch">{tHero("swipe")}</span>
+          </span>
+        </div>
       </div>
     </section>
   );

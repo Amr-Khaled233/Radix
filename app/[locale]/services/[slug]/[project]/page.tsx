@@ -7,6 +7,7 @@ import { Strata } from "@/components/brand/strata";
 import { SurfaceLine } from "@/components/brand/surface-line";
 import { BackLink } from "@/components/site/back-link";
 import { JsonLd } from "@/components/site/json-ld";
+import { RelatedWork } from "@/components/site/related-work";
 import { RichText } from "@/components/site/rich-text";
 import { SiteImage } from "@/components/site/site-image";
 import { ZoomGallery, ZoomTrigger, type ZoomImage } from "@/components/site/zoom-gallery";
@@ -66,11 +67,23 @@ async function CaseStudy({ params }: { params: Params }) {
     getSetting("locale"),
   ]);
   if (!data || !pillarPage) notFound();
-  const { project, cover, categories, services, gallery, results, credits } = data;
-  // Next case study within the same pillar, in the pillar page's order.
+  const { project, cover, categories, services, gallery, results } = data;
+  // Related work: the rest of the pillar (any of its inner folders), starting after this case
+  // study in the pillar page's order so each page opens on different neighbours.
   const siblings = pillarPage.projects.filter((p) => p.status === "published");
   const position = siblings.findIndex((p) => p.slug === slug);
-  const nextProject = siblings.length > 1 && position >= 0 ? siblings[(position + 1) % siblings.length] : null;
+  const related = [...siblings.slice(position + 1), ...siblings.slice(0, Math.max(position, 0))]
+    .filter((p) => p.slug !== slug)
+    .slice(0, 10)
+    .map((p) => ({
+      slug: p.slug,
+      href: projectPath(pillar, p.slug),
+      title: t(p.title, locale),
+      meta: [t(p.clientName, locale), p.year ? localizeDigits(String(p.year), locale, localeSettings.arabicDigits) : ""]
+        .filter(Boolean)
+        .join(" · "),
+      cover: p.cover,
+    }));
   const pillarName = t(pillarPage.category.name, locale);
   const digits = localeSettings.arabicDigits;
   const title = t(project.title, locale);
@@ -277,43 +290,18 @@ async function CaseStudy({ params }: { params: Params }) {
           </Reveal>
         ) : null}
 
-        {credits.length ? (
-          <section className="container-site">
-            <SectionHeading label={tW("credits")} />
-            <ul className="border-line-strong mt-fib-21 border-t">
-              {credits.map((credit, i) => (
-                <li
-                  key={i}
-                  className="border-line flex flex-wrap items-baseline justify-between gap-2 border-b py-fib-13"
-                >
-                  {credit.slug ? (
-                    <Link href={`/team/${credit.slug}`} className="type-h4 text-foreground hover:text-muted">
-                      {t(credit.name, locale)}
-                    </Link>
-                  ) : (
-                    <span className="type-h4 text-foreground">{t(credit.name, locale)}</span>
-                  )}
-                  <span className="type-label text-label">{t(credit.role, locale)}</span>
-                </li>
-              ))}
-            </ul>
+        {related.length ? (
+          <section className="space-y-fib-21">
+            <div className="container-site flex flex-wrap items-end justify-between gap-fib-13">
+              <SectionHeading label={tW("relatedLabel")} heading={tW("related")} />
+            </div>
+            <RelatedWork items={related} locale={locale} label={tW("related")} />
           </section>
         ) : null}
 
-        <section className="container-site flex flex-wrap items-center justify-between gap-fib-21">
-          {nextProject && nextProject.slug !== slug ? (
-            <Link href={projectPath(pillar, nextProject.slug)} className="group">
-              <span className="type-label text-label block">{tW("next")}</span>
-              <span className="type-h3 text-foreground group-hover:text-muted mt-1 inline-flex items-center gap-2">
-                {t(nextProject.title, locale)}
-                <Icon name="arrow-right" size={22} />
-              </span>
-            </Link>
-          ) : null}
-          <div className="flex flex-wrap items-center gap-fib-21">
-            {back()}
-            <CtaLink href="/contact">{tNav("cta")}</CtaLink>
-          </div>
+        <section className="container-site flex flex-wrap items-center justify-end gap-fib-21">
+          {back()}
+          <CtaLink href="/contact">{tNav("cta")}</CtaLink>
         </section>
 
         <JsonLd

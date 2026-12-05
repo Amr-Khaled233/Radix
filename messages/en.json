@@ -797,7 +797,8 @@
   },
   "site": {
     "hero": {
-      "scroll": "Scroll"
+      "scroll": "Scroll",
+      "swipe": "Swipe up"
     },
     "home": {
       "allServices": "All services",
@@ -842,6 +843,8 @@
       "gallery": "Gallery",
       "visit": "Visit the live site",
       "next": "Next project",
+      "relatedLabel": "More from this practice",
+      "related": "Related work",
       "draft": "Draft preview — not visible to the public.",
       "exitPreview": "Exit preview",
       "backTo": "Back to",

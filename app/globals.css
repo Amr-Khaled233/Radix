@@ -864,15 +864,89 @@ html[data-touch-cards] .frame-card:not([data-seen]) {
     transform: translateY(105%);
   }
   .js .bh-hint {
-    display: block;
     position: absolute;
-    bottom: 24px;
+    /* On arrival the stage starts under the header's spacer (64px, 120px from the nav
+       breakpoint), so its bottom is below the window by that much: lift the hint by the same
+       amount so it is in the first screen on any window, clear of the logo. */
+    bottom: calc(max(34px, 8svh) + 64px);
     inset-inline: 0;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    pointer-events: none;
+  }
+  .bh-hint__track {
+    position: relative;
+    width: 1px;
+    height: 55px;
+    overflow: hidden;
+    background-color: var(--line-strong);
+  }
+  .bh-hint__dot {
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 5px;
+    height: 13px;
+    background-color: var(--accent);
+    animation: bh-hint-fall 1.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  }
+  .bh-hint__touch {
+    display: none;
+  }
+}
+@media (min-width: 74rem) and (prefers-reduced-motion: no-preference) {
+  .js .bh-hint {
+    bottom: calc(max(34px, 8svh) + 120px);
+  }
+}
+@keyframes bh-hint-fall {
+  0% {
+    transform: translateY(-13px);
+  }
+  100% {
+    transform: translateY(55px);
+  }
+}
+/* Touch screens: the word matches the gesture. */
+@media (pointer: coarse) {
+  .bh-hint__desk {
+    display: none;
+  }
+  .bh-hint__touch {
+    display: inline;
   }
 }
 @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
   .js .bh {
     height: 360svh;
   }
+}
+
+/* ------------------------------------------------------------------------
+ * 11. Related work strip (case study pages)
+ * One row that drifts sideways by itself (see related-work.tsx). It is a native horizontal
+ * scroller, so it can be swiped or scrolled by hand; the scrollbar stays hidden.
+ * --------------------------------------------------------------------- */
+.related-strip {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+}
+.related-strip::-webkit-scrollbar {
+  display: none;
+}
+.related-track {
+  display: flex;
+  gap: 21px;
+  width: max-content;
+  /* Lines up with .container-site: the first card starts where the heading does. */
+  padding-inline: max(var(--gutter), calc((100vw - var(--max-content)) / 2 + var(--gutter)));
+}
+.related-card {
+  width: min(72vw, 340px);
+  flex: none;
 }
