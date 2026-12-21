@@ -32,7 +32,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       dir={directionOf(locale)}
       className={fontVariables}
       // Default theme before the theme script runs (it applies a saved choice).
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
     >
       <body className="min-h-dvh">

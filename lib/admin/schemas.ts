@@ -68,7 +68,18 @@ export const projectFormSchema = z.object({
 });
 export type ProjectFormValues = z.infer<typeof projectFormSchema>;
 
-export const LINK_TYPES = ["website", "linkedin", "instagram", "behance", "dribbble", "x", "github", "other"] as const;
+export const LINK_TYPES = [
+  "website",
+  "linkedin",
+  "instagram",
+  "facebook",
+  "tiktok",
+  "behance",
+  "dribbble",
+  "x",
+  "github",
+  "other",
+] as const;
 
 export const teamFormSchema = z.object({
   slug: slugSchema,

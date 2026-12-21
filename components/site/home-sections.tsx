@@ -1,24 +1,25 @@
-import { CoreLines } from "@/components/brand/core-lines";
-import { Icon, type IconName } from "@/components/brand/icon";
+import { Illustration, PatternFill, pillarLook, Sticker, Tape, type IllustrationName } from "@/components/brand/underground";
+import { Icon } from "@/components/brand/icon";
 import { formatIndex, IndexMarker } from "@/components/brand/index-marker";
 import { Reveal } from "@/components/brand/reveal";
-import { Strata } from "@/components/brand/strata";
-import { SurfaceLine } from "@/components/brand/surface-line";
 import { Link } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
 import { t, type Localized } from "@/lib/localized";
 import type { PublicCategory, PublicProjectCard, PublicTeamCard } from "@/lib/site/data";
 import { localizeDigits } from "@/lib/site/digits";
 import { ARCHIVE_SUBFOLDERS } from "@/lib/site/archive-folders";
+import { processDraft } from "@/lib/content/brand";
 import { projectPath } from "@/lib/site/paths";
 import { getTranslations } from "next-intl/server";
 import { TeamCard } from "./cards";
 import { WorkArchive, type ArchiveFile, type ArchiveFolder } from "./work-archive";
-import { CtaLink, SectionHeading } from "./ui";
+import { AccentText, CtaLink, SectionHeading } from "./ui";
 
 type Digits = "western" | "arabic-indic";
 
-/** The four pillars, opened by the surface line, strata and core lines (surface first, foundation second). */
+const STEP_ILLUSTRATIONS: IllustrationName[] = ["eye-2", "key", "tools", "laptop-sprout"];
+
+/** The four pillars (identity v2.0): one coloured panel each, its illustration, and the soil under it. */
 export function PillarsSection({
   copy,
   categories,
@@ -35,39 +36,47 @@ export function PillarsSection({
   if (!categories.length) return null;
   return (
     <Reveal as="section" className="container-site">
-      {t(copy.heading, locale) ? (
-        <SectionHeading label={t(copy.label, locale)} heading={t(copy.heading, locale)} className="pb-fib-34" />
-      ) : null}
-      <SurfaceLine />
-      <div className="dim-scope relative">
-        <Strata count={5} className="absolute inset-x-0 top-0" />
-        <CoreLines
-          className="relative"
-          columns={categories.length >= 4 ? 4 : categories.length === 3 ? 3 : 2}
-          nodes={categories.map((category, i) => ({
-            depth: [55, 89, 55, 89][i % 4],
-            content: (
-              <div className="frame-slot">
-                <Link href={`/services/${category.slug}`} className="frame-card group block p-fib-13">
-                  <div className="text-foreground group-hover:[&_svg]:text-focus group-data-[in-focus]:[&_svg]:text-focus flex items-center justify-between [&_svg]:transition-colors">
-                    <IndexMarker n={localizeDigits(formatIndex(category.index), locale, digits)} />
-                    <Icon name={category.iconKey as IconName} />
-                  </div>
-                  <h3 className="type-h3 text-foreground group-hover:text-focus group-data-[in-focus]:text-focus mt-fib-13 transition-colors">
-                    {t(category.name, locale)}
-                  </h3>
-                  <p className="type-body text-muted mt-1">{t(category.tagline, locale)}</p>
-                </Link>
-              </div>
-            ),
-          }))}
-        />
-      </div>
-      <div className="pt-fib-21">
+      <div className="flex flex-wrap items-end justify-between gap-fib-21 pb-fib-34">
+        {t(copy.heading, locale) ? (
+          <SectionHeading label={t(copy.label, locale)} heading={t(copy.heading, locale)} />
+        ) : (
+          <span />
+        )}
         <CtaLink href="/services" variant="secondary">
           {allLabel}
         </CtaLink>
       </div>
+      <ul className="reveal-settle grid gap-fib-21 sm:grid-cols-2 xl:grid-cols-4">
+        {categories.map((category, i) => {
+          const look = pillarLook(category.slug, i);
+          const ill = look.illustration;
+          return (
+            <li key={category.slug} className="flex">
+              <Link
+                href={`/services/${category.slug}`}
+                data-tilt=""
+                className={`pillar-panel group w-full ${look.panel}`}
+              >
+                <div className="relative z-10 flex items-center justify-between p-fib-21">
+                  <IndexMarker
+                    n={localizeDigits(formatIndex(category.index), locale, digits)}
+                    className="text-current"
+                  />
+                  <Icon name="arrow-up-right" size={22} />
+                </div>
+                <span className="pillar-panel__glare" aria-hidden />
+                <span className="pillar-panel__stage" aria-hidden>
+                  <Illustration name={ill} tone={look.ill} className="pillar-panel__ill" />
+                </span>
+                <div className="relative z-10 p-fib-21 pt-0">
+                  <h3 className="type-h2 max-w-[9ch]">{t(category.name, locale)}</h3>
+                  <p className={`type-body mt-fib-8 max-w-[26ch] ${look.sub}`}>{t(category.tagline, locale)}</p>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </Reveal>
   );
 }
@@ -81,8 +90,16 @@ export function PositioningSection({
 }) {
   if (!t(copy.heading, locale)) return null;
   return (
-    <Reveal as="section" className="container-site">
-      <div className="grid gap-fib-55 lg:grid-cols-12">
+    <Reveal as="section" className="container-site relative">
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
+        <span data-parallax="0.22" className="float-ill absolute -top-28 start-[47%] block w-28">
+          <Illustration name="sun" />
+        </span>
+        <span data-parallax="-0.18" className="float-ill float-ill--slow absolute -bottom-10 start-[38%] block w-24">
+          <Illustration name="seed" />
+        </span>
+      </div>
+      <div className="relative grid gap-fib-55 lg:grid-cols-12">
         <SectionHeading label={t(copy.label, locale)} heading={t(copy.heading, locale)} className="lg:col-span-6" />
         {copy.disciplines.length ? (
           <ul className="border-line-strong reveal-settle border-t lg:col-span-5 lg:col-start-8">
@@ -146,6 +163,7 @@ export async function WorkArchiveSection({
       name: t(c.name, locale),
       blurb: t(c.tagline, locale),
       ext: folderExt(c.slug),
+      tone: categories.findIndex((x) => x.slug === c.slug),
       children: (ARCHIVE_SUBFOLDERS[c.slug] ?? []).map((sub) => ({
         key: sub.key,
         name: t(sub.name, locale),
@@ -169,6 +187,10 @@ export async function WorkArchiveSection({
   );
 }
 
+/**
+ * How we work: one lavender field. The steps' illustrations stand on a single surface line; each
+ * step's number, name and description sit under it, in the soil.
+ */
 export function ProcessSection({
   copy,
   steps,
@@ -182,29 +204,42 @@ export function ProcessSection({
 }) {
   const shown = steps.filter((step) => t(step.title, locale));
   if (!shown.length) return null;
+  const heading = t(copy.heading, locale) || processDraft.heading[locale];
   return (
     <Reveal as="section" className="container-site">
-      <SectionHeading
-        label={t(copy.label, locale)}
-        heading={t(copy.heading, locale) || undefined}
-        className="pb-fib-34"
-      />
-      <SurfaceLine />
-      <CoreLines
-        columns={shown.length >= 4 ? 4 : shown.length === 3 ? 3 : 2}
-        nodes={shown.map((step, i) => ({
-          depth: 34 + i * 21,
-          content: (
-            <>
-              <IndexMarker n={localizeDigits(formatIndex(i + 1), locale, digits)} />
-              <h3 className="type-h3 text-foreground mt-2">{t(step.title, locale)}</h3>
-              {t(step.description, locale) ? (
-                <p className="type-body text-muted mt-2">{t(step.description, locale)}</p>
-              ) : null}
-            </>
-          ),
-        }))}
-      />
+      <div className="process-panel rounded-panel border-2 border-ink bg-lavender text-ink">
+        <div className="flex flex-wrap items-end justify-between gap-fib-21 px-fib-21 pt-fib-34 sm:px-fib-55 sm:pt-fib-55">
+          <div>
+            <p className="type-label reveal-rise text-ink/70">{t(copy.label, locale)}</p>
+            <h2 className="type-h2 reveal-rise mt-fib-13 max-w-3xl text-balance">
+              <AccentText text={heading} />
+            </h2>
+          </div>
+        </div>
+        <ol className="process-steps reveal-settle" style={{ ["--cols" as string]: Math.min(shown.length, 4) }}>
+          {shown.map((step, i) => {
+            const description =
+              t(step.description, locale) || processDraft.steps[step.title.en]?.[locale] || "";
+            return (
+              <li key={i} className="process-step" style={{ ["--i" as string]: i }}>
+                <span className="process-step__ill" aria-hidden>
+                  <span className="swing block" style={{ ["--i" as string]: i }}>
+                    <Illustration name={STEP_ILLUSTRATIONS[i % STEP_ILLUSTRATIONS.length]!} />
+                  </span>
+                </span>
+                <span className="process-step__dot" aria-hidden />
+                <div className="process-step__text">
+                  <span className="process-step__n">
+                    <bdi>{localizeDigits(formatIndex(i + 1), locale, digits)}</bdi>
+                  </span>
+                  <h3 className="type-h3 mt-fib-8">{t(step.title, locale)}</h3>
+                  {description ? <p className="type-body mt-fib-8 max-w-[30ch] text-ink/75">{description}</p> : null}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </Reveal>
   );
 }
@@ -238,20 +273,53 @@ export function TeamPreviewSection({
   );
 }
 
-/** Closing call to action on the inverse ground (keeps the dark/light rhythm in both themes). */
+/**
+ * Closing call to action: the violet field, the one sticker and the one ember button. It is planted
+ * in the footer: its lower half sits on the footer's soil, and the roots run out from under it.
+ */
 export function ClosingCta({ copy, locale }: { copy: { statement: Localized; cta: Localized }; locale: Locale }) {
+  const tSite = stickerLabel(locale);
   if (!t(copy.statement, locale)) return null;
   return (
-    <Reveal as="section" className="scope-inverse">
-      <div className="container-site py-fib-89">
-        <p className="type-h1 reveal-rise max-w-3xl text-balance">{t(copy.statement, locale)}</p>
-        {t(copy.cta, locale) ? (
-          <div className="reveal-rise mt-fib-34">
-            <CtaLink href="/contact">{t(copy.cta, locale)}</CtaLink>
+    <Reveal as="section" className="container-site closing-cta">
+      <div className="closing-panel relative overflow-hidden rounded-panel border-2 border-ink bg-violet text-ivory">
+        <PatternFill pattern="wallpaper" colour="violet" size={720} className="opacity-15" />
+        <div className="relative grid gap-fib-34 p-fib-34 sm:p-fib-55 lg:grid-cols-12 lg:items-end">
+          <p className="type-h1 reveal-rise text-balance lg:col-span-9">
+            <AccentText text={t(copy.statement, locale)} />
+          </p>
+          <div className="reveal-rise flex items-center gap-fib-21 lg:col-span-3 lg:justify-end">
+            <span className="closing-sticker inline-block">
+              <Sticker className="[--sticker-size:116px]">{tSite}</Sticker>
+            </span>
           </div>
-        ) : null}
+          {t(copy.cta, locale) ? (
+            <div className="reveal-rise lg:col-span-12">
+              <CtaLink href="/contact" variant="ember">
+                {t(copy.cta, locale)}
+              </CtaLink>
+            </div>
+          ) : null}
+        </div>
       </div>
-      <SurfaceLine />
     </Reveal>
+  );
+}
+
+function stickerLabel(locale: Locale) {
+  return locale === "ar" ? "لنبدأ ↖" : "Let\u2019s grow ↗";
+}
+
+/**
+ * The bedrock under the hero: one straight band of the pillar names, laid over the bottom edge of
+ * the hero scene so the soil ends on it (it covers the scene's ragged lower edge).
+ */
+export function PillarTapes({ names, locale }: { names: string[]; locale: Locale }) {
+  if (!names.length) return null;
+  const words = [...names, locale === "ar" ? "حيث يتجذّر النمو" : "Where growth takes root"];
+  return (
+    <div className="tapes" aria-hidden>
+      <Tape items={words} tone="ink" rotate={0} />
+    </div>
   );
 }

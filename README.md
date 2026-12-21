@@ -1,6 +1,6 @@
 # RADIX — website and dashboard
 
-Marketing website and content dashboard for RADIX. Bilingual (English / Arabic with RTL), light and dark themes, multiple admins with roles, a scroll-driven logo hero, a folder-style work archive and first-party analytics.
+Marketing website and content dashboard for RADIX. Bilingual (English / Arabic with RTL), light and dark themes, multiple admins with roles, a scroll-driven underground hero (identity v2.0), a folder-style work archive and first-party analytics.
 
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, next-intl, Drizzle ORM + Postgres (Neon), Better Auth, Vercel Blob, Nodemailer (SMTP) + React Email.
 - **Specs:** [`docs/BUILD_SPEC.md`](docs/BUILD_SPEC.md) (functionality), [`docs/brand-guidelines.pdf`](docs/brand-guidelines.pdf) (visual), [`docs/brand-content.md`](docs/brand-content.md) (copy), [`docs/PLAN.md`](docs/PLAN.md) (architecture).
@@ -45,7 +45,7 @@ The developer-only `/styleguide` page shows the tokens, type scale and brand com
 
 ## Home page
 
-- **Hero:** the RADIX logo, taken apart by scrolling into "who we are", then the headline and calls to action (`components/site/brand-hero.tsx`). Its text comes from **Dashboard → Pages → Home**.
+- **Hero:** the underground scene from `public/brand/v2` — while the page is pinned, the hand draws the surface line and the roots grow into the soil as you scroll; the headline and calls to action are there from the first frame (`components/site/brand-hero.tsx`). Its text comes from **Dashboard → Pages → Home**.
 - **Our work:** every published project as a file explorer, one folder per pillar; featured projects first (`components/site/work-archive.tsx`).
 
 ## Analytics

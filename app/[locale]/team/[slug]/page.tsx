@@ -39,6 +39,8 @@ const LINK_LABELS: Record<string, string> = {
   website: "Website",
   linkedin: "LinkedIn",
   instagram: "Instagram",
+  facebook: "Facebook",
+  tiktok: "TikTok",
   behance: "Behance",
   dribbble: "Dribbble",
   x: "X",

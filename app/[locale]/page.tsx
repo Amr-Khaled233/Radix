@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import {
   ClosingCta,
+  PillarTapes,
   PillarsSection,
   PositioningSection,
   ProcessSection,
@@ -43,6 +44,7 @@ export default async function HomePage() {
   const indexed = categories.map((category, i) => ({ ...category, index: i + 1 }));
   const sections: Record<string, ReactNode> = {
     hero: (
+      <>
       <BrandHero
         copy={{
           label: t(home.hero.label, locale),
@@ -52,6 +54,8 @@ export default async function HomePage() {
           secondaryCta: t(home.hero.secondaryCta, locale),
         }}
       />
+      <PillarTapes names={categories.map((c) => t(c.name, locale))} locale={locale} />
+      </>
     ),
     pillars: (
       <PillarsSection

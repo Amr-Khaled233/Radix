@@ -8,7 +8,7 @@
 
 ## Name & taglines
 
-- Brand name in running text: **RADIX** (exactly). Logo descriptor: **FOR CREATIVE SOLUTION**.
+- Brand name in running text: **RADIX** (exactly). Logo descriptor: **FOR CREATIVE SOLUTIONS**.
 - **Primary tagline:** Where Growth Takes Root.
   - AR (draft): حيث يتجذّر النمو.
   - Use: website hero, covers, closing slides, signage, campaign end-frames. Use once per piece.
@@ -49,7 +49,7 @@
 - **A — Foundations:** Clear strategy before visible output.
 - **B — Connected systems:** Disciplines that share one structure.
 - **C — Potential for growth:** Work built to adapt and extend.
-- *(internal rule)* The metaphor is expressed through structure and layout. Literal roots, trees, and leaves are not part of the visual language.
+- *(internal rule, v2.0)* The metaphor is expressed through one surface line: the idea above it, hand-drawn roots and craft tools below it (the underground). Roots are drawn only in the two-tone brush-ink style; no photographic or clip-art trees and leaves.
 
 ---
 
@@ -219,7 +219,7 @@
 - 02 — PROCESS: Real work in progress. Close crops, natural light, unposed.
 - 03 — MATERIAL: Layered surfaces seen up close. Edges, depth, precision.
 - DO — One light source. Deep shadows. Muted, cool grade that sits with Aubergine. Generous negative space for type.
-- AVOID — Glowing brains, robots, holograms, neon networks, literal roots and trees, generic office stock.
+- AVOID — Glowing brains, robots, holograms, neon networks, photographic or clip-art trees and leaves, generic office stock.
 
 ---
 
@@ -227,3 +227,12 @@
 
 - Where Growth Takes Root.
 - ROOTED IN STRATEGY. BUILT FOR GROWTH.
+
+
+## Contact (v2.0)
+- Email: radix5032@gmail.com
+- Phone / WhatsApp: +20 113 312 0172
+- Instagram: @radix5032 — https://www.instagram.com/radix5032/
+- Facebook: https://www.facebook.com/profile.php?id=61597463248306
+- Location: none (remote studio). Do not show an address anywhere.
+- Logo descriptor: FOR CREATIVE SOLUTIONS
