@@ -228,7 +228,15 @@ const home = {
 };
 
 const SEED_SETTINGS: Partial<Record<SettingsKey, unknown>> = {
-  general: {},
+  general: {
+    email: "radix5032@gmail.com",
+    phone: "+20 113 312 0172",
+    socials: [
+      { type: "instagram", url: "https://www.instagram.com/radix5032/" },
+      { type: "facebook", url: "https://www.facebook.com/profile.php?id=61597463248306" },
+      { type: "tiktok", url: "https://www.tiktok.com/@radix6008" },
+    ],
+  },
   seo: {
     defaultTitle: both("RADIX — Integrated creative & digital solutions", "RADIX — حلول إبداعية ورقمية متكاملة"),
     defaultDescription: brandCopy.heroBody,

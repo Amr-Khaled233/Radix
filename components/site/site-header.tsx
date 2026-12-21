@@ -104,7 +104,7 @@ export async function SiteHeader() {
       <SiteControls />
       <Link
         href={cta.href}
-        className="lift-button type-button bg-accent text-on-accent inline-flex min-h-11 items-center gap-2 px-5 whitespace-nowrap hover:bg-inverse hover:text-on-inverse"
+        className="lift-button type-button bg-ember text-on-ember inline-flex min-h-11 items-center gap-2 rounded-pill px-5 whitespace-nowrap hover:bg-inverse hover:text-on-inverse"
       >
         {cta.label}
         <Icon name="arrow-right" size={18} />

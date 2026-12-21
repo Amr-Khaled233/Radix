@@ -4,8 +4,6 @@ import { Suspense } from "react";
 import { Icon, type IconName } from "@/components/brand/icon";
 import { formatIndex, IndexMarker } from "@/components/brand/index-marker";
 import { Reveal } from "@/components/brand/reveal";
-import { Strata } from "@/components/brand/strata";
-import { SurfaceLine } from "@/components/brand/surface-line";
 import { ProjectCard } from "@/components/site/cards";
 import { RichText } from "@/components/site/rich-text";
 import { CtaLink, SectionHeading } from "@/components/site/ui";
@@ -15,6 +13,7 @@ import { getCategoryPage, getPublicSlugs, getSetting, PLACEHOLDER_SLUG } from "@
 import { localizeDigits } from "@/lib/site/digits";
 import { projectPath } from "@/lib/site/paths";
 import { pageMetadata } from "@/lib/site/seo";
+import { Illustration, pillarLook, UndergroundBand } from "@/components/brand/underground";
 
 export async function generateStaticParams() {
   const { categories } = await getPublicSlugs();
@@ -45,19 +44,31 @@ async function CategoryContent({ params }: { params: PageProps<"/[locale]/servic
   const { category, services, projects } = data;
   const digits = localeSettings.arabicDigits;
   const name = t(category.name, locale);
+  const look = pillarLook(category.slug, category.index - 1);
 
   return (
     <div className="space-y-fib-89">
-      <Reveal as="section" className="container-site pt-fib-55">
-        <div className="text-foreground flex items-center gap-fib-21">
-          <IndexMarker n={localizeDigits(formatIndex(category.index), locale, digits)} size="large" />
-          <Icon name={category.iconKey as IconName} size={32} />
+      <Reveal as="section" className="container-site pt-fib-34">
+        <div className={`pillar-hero ${look.panel}`}>
+          <div className="relative z-10 grid gap-fib-21 p-fib-34 sm:p-fib-55 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-fib-21">
+                <IndexMarker
+                  n={localizeDigits(formatIndex(category.index), locale, digits)}
+                  className="text-current"
+                />
+                <Icon name={category.iconKey as IconName} size={28} />
+              </div>
+              <h1 className="type-display reveal-lift mt-fib-13 text-balance">{name}</h1>
+              <p className={`type-h3 reveal-rise mt-fib-13 ${look.sub}`}>{t(category.tagline, locale)}</p>
+            </div>
+            <div className="reveal-settle flex justify-center lg:col-span-5 lg:justify-end">
+              <Illustration name={look.illustration} tone={look.ill} className="pillar-hero__ill" />
+            </div>
+          </div>
+          <UndergroundBand colour={look.soil} height={110} bleed={false} />
         </div>
-        <SectionHeading as="h1" size="display" heading={name} className="mt-fib-13" />
-        <p className="type-h3 text-muted reveal-rise mt-fib-13">{t(category.tagline, locale)}</p>
-        <SurfaceLine className="mt-fib-55" />
-        <Strata count={3} />
-        <RichText value={category.description} locale={locale} className="reveal-settle mt-fib-21 max-w-3xl" />
+        <RichText value={category.description} locale={locale} className="reveal-settle mt-fib-34 max-w-3xl" />
       </Reveal>
 
       {services.length ? (

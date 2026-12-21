@@ -1,14 +1,23 @@
-import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Manrope } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Instrument_Serif } from "next/font/google";
 
-// Single place for brand fonts. To change the Arabic face, swap the import
+// Single place for brand fonts (identity v2.0). To change the Arabic face, swap the import
 // below and keep the `--font-plex-arabic` variable name (used in globals.css).
-// The stacks in globals.css name the families directly ("Manrope", "IBM Plex Mono").
+// The stacks in globals.css name the families directly ("Bricolage Grotesque", "IBM Plex Mono").
 
-/** Variable font: one file covers every weight used (300–700). */
-export const manrope = Manrope({
+/** Variable font: one file covers every weight used (400–800). Headlines use 800. */
+export const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-manrope",
+  variable: "--font-bricolage",
+});
+
+/** The one accent word per headline: Instrument Serif Italic. */
+export const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  variable: "--font-instrument",
 });
 
 export const plexMono = IBM_Plex_Mono({
@@ -25,10 +34,10 @@ export const plexMono = IBM_Plex_Mono({
  */
 export const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   preload: false,
   variable: "--font-plex-arabic",
 });
 
-export const fontVariables = `${manrope.variable} ${plexMono.variable} ${plexArabic.variable}`;
+export const fontVariables = `${bricolage.variable} ${instrumentSerif.variable} ${plexMono.variable} ${plexArabic.variable}`;

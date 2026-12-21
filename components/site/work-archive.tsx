@@ -11,7 +11,15 @@ import { SiteImage } from "./site-image";
 
 export type ArchiveSubfolder = { key: string; name: string; blurb: string; ext: string };
 /** A pillar; `children` are its inner folders ("Brand / Visual Identity"). */
-export type ArchiveFolder = { slug: string; name: string; blurb: string; ext: string; children: ArchiveSubfolder[] };
+export type ArchiveFolder = {
+  slug: string;
+  name: string;
+  blurb: string;
+  ext: string;
+  /** Position of the pillar among all pillars: picks its colour. */
+  tone: number;
+  children: ArchiveSubfolder[];
+};
 export type ArchiveFile = {
   slug: string;
   href: string;
@@ -290,6 +298,7 @@ export function WorkArchive({
           return (
             <FolderTile
               key={g.loc}
+              tone={folderBySlug.get(g.loc.split("/")[0]!)?.tone ?? 0}
               name={g.name}
               count={
                 g.subs.length
@@ -310,7 +319,7 @@ export function WorkArchive({
   }
 
   return (
-    <div className="archive border-card-line bg-surface text-foreground relative border">
+    <div className="archive border-card-line bg-surface text-foreground relative overflow-hidden rounded-card border-2">
       {/* Title bar */}
       <div className="border-line bg-background flex h-9 items-center gap-2 border-b px-3">
         <span aria-hidden className="bg-accent size-2" />
@@ -549,11 +558,20 @@ export function WorkArchive({
   );
 }
 
+/** Folder colours, in the order of the pillars (the same fields as the pillar panels). */
+const FOLDER_TONES = [
+  { fill: "var(--palette-violet)", ink: "var(--palette-ivory)" },
+  { fill: "var(--palette-lavender)", ink: "var(--palette-aubergine)" },
+  { fill: "var(--palette-ivory)", ink: "var(--palette-aubergine)" },
+  { fill: "var(--ember)", ink: "var(--palette-aubergine)" },
+] as const;
+
 /**
- * A folder drawn open. With `subs` it holds the inner folders (each labelled); otherwise up to
- * three of its covers sit spread inside it, fully visible.
+ * A folder in the pillar's colour: its back and tab, up to three of its projects' covers standing
+ * up out of it, and its front flap. A pillar's front flap names its inner folders.
  */
 function FolderTile({
+  tone,
   name,
   count,
   subs,
@@ -561,6 +579,7 @@ function FolderTile({
   locale,
   onOpen,
 }: {
+  tone: number;
   name: string;
   count: string;
   subs: string[];
@@ -568,38 +587,47 @@ function FolderTile({
   locale: Locale;
   onOpen: () => void;
 }) {
-  const papers = covers.filter((c): c is MediaRef => Boolean(c));
+  const papers = covers.filter((c): c is MediaRef => Boolean(c)).slice(0, 3);
+  const colours = FOLDER_TONES[tone % FOLDER_TONES.length]!;
+  const shownSubs = subs.slice(0, 3);
   return (
     <button
       type="button"
       onClick={onOpen}
-      className="group hover:bg-foreground/5 focus-visible:outline-focus flex min-w-0 flex-col gap-2 border border-transparent p-2 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="group focus-visible:outline-focus flex min-w-0 flex-col gap-2 p-2 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
     >
-      <span className="archive-folder">
+      <span
+        className="archive-folder"
+        style={{ ["--folder" as string]: colours.fill, ["--folder-ink" as string]: colours.ink }}
+      >
         <span aria-hidden className="archive-folder__back" />
-        {subs.length ? (
-          <span aria-hidden className="archive-folder__subs">
-            {subs.map((sub) => (
-              <span key={sub} className="archive-folder__sub">
-                <span className="archive-folder__glyph" />
-                <span className="archive-folder__subname">{sub}</span>
-              </span>
-            ))}
+        {papers.map((cover, i) => (
+          <span
+            key={cover.id}
+            aria-hidden
+            className="archive-folder__paper"
+            // Centred fan: --i runs -1, 0, 1 for three covers; 0 alone; -0.5, 0.5 for two.
+            style={{ ["--i" as string]: i - (papers.length - 1) / 2 }}
+          >
+            <SiteImage image={cover} locale={locale} decorative sizes="180px" />
           </span>
-        ) : (
-          // Centred fan: --i runs 0, 1, 2 for three covers; 1 alone; 0.5, 1.5 for two.
-          papers.map((cover, i) => (
-            <span
-              key={cover.id}
-              className="archive-folder__paper"
-              style={{ ["--i" as string]: i - (papers.length - 1) / 2 + 1 }}
-            >
-              <SiteImage image={cover} locale={locale} decorative sizes="160px" />
+        ))}
+        <span aria-hidden className="archive-folder__front">
+          {shownSubs.length ? (
+            <span className="archive-folder__chips">
+              {shownSubs.map((sub) => (
+                <span key={sub} className="archive-folder__chip">
+                  {sub}
+                </span>
+              ))}
+              {subs.length > shownSubs.length ? (
+                <span className="archive-folder__chip">+{subs.length - shownSubs.length}</span>
+              ) : null}
             </span>
-          ))
-        )}
+          ) : null}
+        </span>
       </span>
-      <span className="text-foreground truncate text-sm font-semibold">{name}</span>
+      <span className="text-foreground mt-1 truncate text-base font-semibold">{name}</span>
       <span className="type-label text-label -mt-1">{count}</span>
     </button>
   );

@@ -109,3 +109,29 @@ export const seedProcessSteps: LocalizedText[] = [
   { en: "Build", ar: "نبني" },
   { en: "Grow", ar: "ننمو" },
 ];
+
+/**
+ * Draft copy for the "How we work" section, shown until the team writes its own in the dashboard
+ * (brand-content.md: "descriptions to be written by the team"). Keyed by the English step title.
+ */
+export const processDraft: { heading: LocalizedText; steps: Record<string, LocalizedText> } = {
+  heading: { en: "Four steps, from seed to growth.", ar: "أربع خطوات، من البذرة إلى النمو." },
+  steps: {
+    Discover: {
+      en: "We learn the business, its audience and its market before we suggest anything.",
+      ar: "نفهم النشاط وجمهوره وسوقه قبل أن نقترح أي شيء.",
+    },
+    Define: {
+      en: "We set the strategy, the priorities and a clear plan the whole team can follow.",
+      ar: "نحدّد الاستراتيجية والأولويات وخطة واضحة يتبعها الفريق كله.",
+    },
+    Build: {
+      en: "We design and build the brand, the content and the systems as one connected whole.",
+      ar: "نصمّم ونبني الهوية والمحتوى والأنظمة كمنظومة واحدة مترابطة.",
+    },
+    Grow: {
+      en: "We launch, measure what works and keep improving it with you.",
+      ar: "نُطلق ونقيس ما ينجح ونواصل تطويره معك.",
+    },
+  },
+};

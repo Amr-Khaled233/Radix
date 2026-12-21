@@ -12,6 +12,7 @@ import { Tracker } from "@/components/site/tracker";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { RouteMemory } from "@/components/site/route-memory";
 import { TouchFocus } from "@/components/site/touch-focus";
+import { MotionDirector } from "@/components/site/motion-director";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import "../globals.css";
@@ -46,7 +47,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       dir={directionOf(locale)}
       className={fontVariables}
       // Default theme before the theme script runs (it applies a saved choice).
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
     >
       <head>
@@ -68,6 +69,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             <SiteFooter />
             <TouchFocus />
             <RouteMemory />
+            <MotionDirector />
           </ThemeProvider>
           <SiteAnalytics />
           <Tracker />
